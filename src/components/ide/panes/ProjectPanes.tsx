@@ -1,7 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
-import { projects, type Project } from '@/data/projects';
-import { CommentCaption, EditorContainer, Item, KeywordLabel } from './editor-shell';
-import { useTabs, type OpenTab } from '@/lib/ide/tabs-context';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import {
   Archive,
@@ -10,14 +7,17 @@ import {
   ChevronRight,
   ExternalLink,
   Github,
-  Image,
   LayoutGrid,
   List,
   Pin,
+  Sparkles,
   Tag,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { projects, type Project, type ProjectLifecycle } from '@/data/projects';
+import { useTabs, type OpenTab } from '@/lib/ide/tabs-context';
+import { CommentCaption, EditorContainer, Item, KeywordLabel } from './editor-shell';
 
 const CATEGORY_LABEL: Record<string, string> = {
   web: 'web',
@@ -25,6 +25,39 @@ const CATEGORY_LABEL: Record<string, string> = {
   tool: 'tool',
   ai: 'ai',
 };
+
+const LIFECYCLE_META: Record<ProjectLifecycle, { label: string; className: string }> = {
+  shipped: { label: 'shipped', className: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' },
+  maintained: {
+    label: 'maintained',
+    className: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  },
+  beta: { label: 'beta', className: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300' },
+  paused: {
+    label: 'paused',
+    className: 'border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300',
+  },
+  archived: {
+    label: 'archived',
+    className: 'border-muted-foreground/30 bg-muted/70 text-muted-foreground',
+  },
+};
+
+const categoryGradients: Record<string, string> = {
+  web: 'linear-gradient(135deg, oklch(0.55 0.17 240) 0%, oklch(0.4 0.2 260) 50%, oklch(0.35 0.15 280) 100%)',
+  mobile:
+    'linear-gradient(135deg, oklch(0.6 0.15 165) 0%, oklch(0.5 0.18 185) 50%, oklch(0.4 0.15 200) 100%)',
+  tool: 'linear-gradient(135deg, oklch(0.65 0.18 75) 0%, oklch(0.55 0.22 55) 50%, oklch(0.45 0.2 35) 100%)',
+  ai: 'linear-gradient(135deg, oklch(0.55 0.2 305) 0%, oklch(0.45 0.25 290) 50%, oklch(0.4 0.2 270) 100%)',
+};
+
+function lifecycleMeta(status: ProjectLifecycle) {
+  return LIFECYCLE_META[status] ?? LIFECYCLE_META.archived;
+}
+
+function placementLabel(featured: boolean) {
+  return featured ? 'featured' : 'archive';
+}
 
 export function ProjectsIndexPane() {
   const { open } = useTabs();
@@ -35,6 +68,7 @@ export function ProjectsIndexPane() {
   const shown = filter ? projects.filter((p) => p.category === filter) : projects;
   const featured = shown.filter((p) => p.featured);
   const archived = shown.filter((p) => !p.featured);
+  const activeCount = projects.filter((p) => p.status !== 'archived').length;
 
   return (
     <EditorContainer>
@@ -45,7 +79,7 @@ export function ProjectsIndexPane() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Projects</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {projects.length} repositories · {featured.length} featured
+            {projects.length} repositories · {featured.length} featured · {archived.length} in archive
           </p>
         </div>
         <div className="flex items-center gap-1 rounded-md border border-border p-0.5">
@@ -72,6 +106,18 @@ export function ProjectsIndexPane() {
         </div>
       </Item>
 
+      <Item className="mt-2">
+        <CommentCaption>
+          play-store-style listing: strong hero, quick proof, then the deeper story.
+        </CommentCaption>
+      </Item>
+
+      <Item className="mt-4 grid gap-3 sm:grid-cols-3">
+        <SummaryCard label="active" value={String(activeCount)} note="shipping, maintained, or beta" />
+        <SummaryCard label="featured" value={String(featured.length)} note="portfolio picks" />
+        <SummaryCard label="archive" value={String(archived.length)} note="older or paused work" />
+      </Item>
+
       <Item className="mt-4 flex flex-wrap gap-1.5">
         <FilterChip label="all" active={filter === null} onClick={() => setFilter(null)} />
         {tags.map((t) => (
@@ -86,7 +132,7 @@ export function ProjectsIndexPane() {
 
       {featured.length > 0 && (
         <Item className="mt-6">
-          <SectionHeader Icon={Pin} label="pinned" />
+          <SectionHeader Icon={Pin} label="featured" />
           <div
             className={cn(
               'mt-3',
@@ -115,6 +161,24 @@ export function ProjectsIndexPane() {
         </Item>
       )}
     </EditorContainer>
+  );
+}
+
+function SummaryCard({
+  label,
+  value,
+  note,
+}: {
+  label: string;
+  value: string;
+  note: string;
+}) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-4 shadow-panel">
+      <p className="font-mono text-[11px] uppercase tracking-wider text-syntax-keyword">{label}</p>
+      <p className="mt-2 text-2xl font-semibold tracking-tight">{value}</p>
+      <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{note}</p>
+    </div>
   );
 }
 
@@ -155,6 +219,8 @@ function FilterChip({
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: (t: OpenTab) => void }) {
+  const status = lifecycleMeta(project.status);
+
   return (
     <motion.button
       whileHover={{ y: -4, scale: 1.015 }}
@@ -168,16 +234,42 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (t: OpenTa
           kind: 'file',
         })
       }
-      className="group flex flex-col rounded-lg border border-border bg-card p-4 text-left transition-all hover:border-primary/40 hover:shadow-float"
+      className="group flex flex-col rounded-2xl border border-border bg-card p-4 text-left transition-all hover:border-primary/40 hover:shadow-float"
     >
-      <div className="flex items-center gap-2">
-        <span className="font-mono text-[12px] text-syntax-fn group-hover:text-primary">
-          {project.file}
-        </span>
-        <span className="ml-auto font-mono text-[10px] text-muted-foreground">{project.year}</span>
+      <div className="flex items-start gap-3">
+        <div
+          className="h-12 w-12 shrink-0 rounded-xl shadow-inner"
+          style={{
+            background: categoryGradients[project.category] ?? categoryGradients.web,
+          }}
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start gap-2">
+            <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-syntax-fn group-hover:text-primary">
+              {project.file}
+            </span>
+            <span className="font-mono text-[10px] text-muted-foreground">{project.year}</span>
+          </div>
+          <h3 className="mt-1 text-lg font-semibold leading-tight">{project.title}</h3>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground line-clamp-2">
+            {project.tagline}
+          </p>
+        </div>
       </div>
-      <h3 className="mt-3 text-lg font-semibold leading-tight">{project.title}</h3>
-      <p className="mt-1.5 text-[13.5px] text-muted-foreground line-clamp-2">{project.tagline}</p>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        <span className={cn('rounded-full border px-2 py-0.5 font-mono text-[10px]', status.className)}>
+          {status.label}
+        </span>
+        <span className="rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+          {placementLabel(project.featured)}
+        </span>
+      </div>
+
+      <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground line-clamp-2">
+        {project.proof[0] ?? project.statusNote}
+      </p>
+
       <div className="mt-4 flex flex-wrap gap-1.5">
         {project.tech.slice(0, 4).map((t) => (
           <span
@@ -201,6 +293,8 @@ function ProjectRow({
   onOpen: (t: OpenTab) => void;
   muted?: boolean;
 }) {
+  const status = lifecycleMeta(project.status);
+
   return (
     <button
       onClick={() =>
@@ -219,12 +313,20 @@ function ProjectRow({
       <span className="font-mono text-[12.5px] text-syntax-fn group-hover:text-primary min-w-0 truncate">
         {project.file}
       </span>
-      <span className="text-[13px] text-muted-foreground truncate">{project.tagline}</span>
+      <span className="min-w-0 flex-1 truncate text-[13px] text-muted-foreground">
+        {project.tagline}
+      </span>
       <div className="ml-auto flex shrink-0 items-center gap-1.5">
+        <span className={cn('hidden sm:inline rounded-full border px-2 py-0.5 font-mono text-[10px]', status.className)}>
+          {status.label}
+        </span>
+        <span className="hidden sm:inline rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+          {placementLabel(project.featured)}
+        </span>
         {project.tech.slice(0, 2).map((t) => (
           <span
             key={t}
-            className="hidden sm:inline rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+            className="hidden md:inline rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
           >
             {t}
           </span>
@@ -235,74 +337,71 @@ function ProjectRow({
   );
 }
 
-// ─── Category-based gradient palette for fallback banners ───
-const categoryGradients: Record<string, string> = {
-  web: 'linear-gradient(135deg, oklch(0.55 0.17 240) 0%, oklch(0.4 0.2 260) 50%, oklch(0.35 0.15 280) 100%)',
-  mobile:
-    'linear-gradient(135deg, oklch(0.6 0.15 165) 0%, oklch(0.5 0.18 185) 50%, oklch(0.4 0.15 200) 100%)',
-  tool: 'linear-gradient(135deg, oklch(0.65 0.18 75) 0%, oklch(0.55 0.22 55) 50%, oklch(0.45 0.2 35) 100%)',
-  ai: 'linear-gradient(135deg, oklch(0.55 0.2 305) 0%, oklch(0.45 0.25 290) 50%, oklch(0.4 0.2 270) 100%)',
-};
-
-function statusLabel(featured: boolean): string {
-  return featured ? 'shipped · maintained' : 'archived';
+function statusText(status: ProjectLifecycle) {
+  return lifecycleMeta(status).label;
 }
 
-// ─── Hero Banner ───
 function HeroBanner({ project }: { project: Project }) {
   const bannerBg = project.bannerImage
     ? `url(${project.bannerImage})`
-    : (categoryGradients[project.category] ?? categoryGradients.web);
+    : categoryGradients[project.category] ?? categoryGradients.web;
+  const status = lifecycleMeta(project.status);
 
   return (
     <div
-      className="relative flex h-[360px] w-full flex-col justify-end overflow-hidden"
+      className="relative flex min-h-[360px] w-full flex-col justify-end overflow-hidden"
       style={{
         background: bannerBg,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
     >
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_30%)]" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-6 sm:px-10">
-        <div className="flex items-center gap-2">
-          <KeywordLabel>
-            <span className="text-white/70">
-              # projects/{project.featured ? '' : 'archive/'}
-              {project.file}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-6 pt-20 sm:px-10 sm:pt-24">
+        <div className="max-w-3xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/70">
+            # projects/{project.featured ? '' : 'archive/'}
+            {project.file}
+          </p>
+
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            {project.title}
+          </h1>
+
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
+            {project.tagline}
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
+              <Tag className="h-3 w-3" />
+              {CATEGORY_LABEL[project.category] ?? project.category}
             </span>
-          </KeywordLabel>
-        </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
+              <Calendar className="h-3 w-3" />
+              {project.year}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
+              <CheckCircle2 className="h-3 w-3" />
+              {statusText(project.status)}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
+              <Sparkles className="h-3 w-3" />
+              {placementLabel(project.featured)}
+            </span>
+          </div>
 
-        <h1 className="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          {project.title}
-        </h1>
-
-        <p className="mt-1 text-lg text-white/80">
-          by Yash · {project.tech[0] ?? project.category}
-        </p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
-            <Tag className="h-3 w-3" />
-            {CATEGORY_LABEL[project.category] ?? project.category}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
-            <Calendar className="h-3 w-3" />
-            {project.year}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
-            <CheckCircle2 className="h-3 w-3" />
-            {statusLabel(project.featured)}
-          </span>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/72">
+            {project.audience}
+          </p>
         </div>
       </div>
     </div>
   );
 }
 
-// ─── CTA Row ───
 function CTARow({ project }: { project: Project }) {
   return (
     <div className="-mt-px flex flex-wrap items-center gap-3 border-b border-border bg-background px-6 py-4 sm:px-10">
@@ -322,21 +421,25 @@ function CTARow({ project }: { project: Project }) {
           </a>
         </Button>
       )}
+      <span className="font-mono text-[11px] text-muted-foreground">{project.statusNote}</span>
     </div>
   );
 }
 
-// ─── Screenshot Carousel ───
 function ScreenshotCarousel({ project }: { project: Project }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const shots = project.screenshots && project.screenshots.length > 0 ? project.screenshots : null;
 
+  const placeholders = [
+    { title: 'hero banner', note: 'first impression and positioning', accent: 1 },
+    { title: 'core flow', note: 'the main user journey', accent: 2 },
+    { title: 'proof / results', note: 'what makes it worth showing', accent: 3 },
+  ];
+
   return (
     <div className="border-b border-border">
       <div className="mx-auto w-full max-w-6xl px-6 py-6 sm:px-10">
-        <CommentCaption>
-          {shots ? 'screenshots / previews' : 'screenshots (coming soon)'}
-        </CommentCaption>
+        <CommentCaption>{shots ? 'screenshots / previews' : 'banner / workflow / proof'}</CommentCaption>
 
         {shots ? (
           <div
@@ -346,7 +449,7 @@ function ScreenshotCarousel({ project }: { project: Project }) {
             {shots.map((src, i) => (
               <div
                 key={i}
-                className="shrink-0 overflow-hidden rounded-lg border border-border shadow-panel"
+                className="shrink-0 overflow-hidden rounded-xl border border-border shadow-panel"
               >
                 <img
                   src={src}
@@ -357,17 +460,36 @@ function ScreenshotCarousel({ project }: { project: Project }) {
             ))}
           </div>
         ) : (
-          <div className="mt-3 flex gap-4">
-            {[1, 2, 3].map((i) => (
+          <div className="mt-3 grid gap-4 lg:grid-cols-3">
+            {placeholders.map((shot, i) => (
               <div
-                key={i}
-                className="flex h-[200px] w-[356px] shrink-0 items-center justify-center rounded-lg border border-dashed border-border bg-muted/30 md:h-[240px] md:w-[427px]"
+                key={shot.title}
+                className="overflow-hidden rounded-xl border border-border bg-card shadow-panel"
               >
-                <div className="text-center">
-                  <Image className="mx-auto h-8 w-8 text-muted-foreground/40" />
-                  <p className="mt-2 font-mono text-[11px] text-muted-foreground/50">
-                    screenshot_{i}.png
-                  </p>
+                <div
+                  className="relative flex h-[220px] items-end overflow-hidden p-4 text-white"
+                  style={{
+                    background:
+                      i === 0
+                        ? categoryGradients[project.category] ?? categoryGradients.web
+                        : 'linear-gradient(135deg, oklch(0.2 0.03 260) 0%, oklch(0.15 0.02 260) 100%)',
+                  }}
+                >
+                  <div className="absolute inset-0 bg-black/15" />
+                  <div className="relative z-10 max-w-[220px]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+                      screenshot {i + 1}
+                    </p>
+                    <h3 className="mt-2 text-lg font-semibold">{shot.title}</h3>
+                    <p className="mt-1 text-sm text-white/78">{shot.note}</p>
+                  </div>
+                  <div className="absolute right-4 top-4 rounded-full bg-white/15 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-white/80 backdrop-blur-sm">
+                    preview
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
+                  <span className="font-mono text-[11px] text-muted-foreground">{shot.title}</span>
+                  <span className="font-mono text-[10px] text-muted-foreground">placeholder {shot.accent}</span>
                 </div>
               </div>
             ))}
@@ -378,51 +500,98 @@ function ScreenshotCarousel({ project }: { project: Project }) {
   );
 }
 
-// ─── About Section (left column) ───
+function SectionBlock({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="space-y-3">
+      <CommentCaption>{eyebrow}</CommentCaption>
+      <h3 className="text-xl font-semibold">{title}</h3>
+      <div className="space-y-3 text-[15px] leading-relaxed text-foreground/85">{children}</div>
+    </section>
+  );
+}
+
 function AboutSection({ project }: { project: Project }) {
   return (
-    <div className="min-w-0">
-      <div className="mb-1">
-        <KeywordLabel># about</KeywordLabel>
+    <div className="min-w-0 space-y-8">
+      <div>
+        <div className="mb-1">
+          <KeywordLabel># about</KeywordLabel>
+        </div>
+
+        <h2 className="text-2xl font-semibold tracking-tight">About this project</h2>
+        <p className="mt-3 text-[15px] leading-relaxed text-foreground/85">{project.description}</p>
       </div>
 
-      <h2 className="text-2xl font-semibold tracking-tight">About this project</h2>
-      <p className="mt-3 text-[15px] leading-relaxed text-foreground/85">{project.description}</p>
+      <SectionBlock eyebrow="what this project solves" title="Problem">
+        <p>{project.problem}</p>
+      </SectionBlock>
 
-      <div className="mt-8">
-        <CommentCaption>the problem I ran into</CommentCaption>
-        <h3 className="mt-2 text-xl font-semibold">Problem</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-foreground/85">{project.problem}</p>
-      </div>
-
-      <div className="mt-8">
-        <CommentCaption>how I approached it</CommentCaption>
-        <h3 className="mt-2 text-xl font-semibold">Approach</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-foreground/85">{project.approach}</p>
-      </div>
+      <SectionBlock eyebrow="how it is built" title="Approach">
+        <p>{project.approach}</p>
+      </SectionBlock>
 
       {project.highlights.length > 0 && (
-        <div className="mt-8">
-          <CommentCaption>what actually matters here</CommentCaption>
-          <h3 className="mt-2 text-xl font-semibold">Highlights</h3>
-          <ul className="mt-3 space-y-2">
+        <SectionBlock eyebrow="what actually matters here" title="Highlights">
+          <ul className="space-y-2">
             {project.highlights.map((h, i) => (
-              <li key={i} className="flex items-start gap-2 text-[14.5px] leading-relaxed">
+              <li key={i} className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 <span>{h}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </SectionBlock>
       )}
+
+      <SectionBlock eyebrow="where it is right now" title="Current status">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={cn(
+              'rounded-full border px-2.5 py-0.5 font-mono text-[10px]',
+              lifecycleMeta(project.status).className
+            )}
+          >
+            {project.status}
+          </span>
+          <span className="rounded-full border border-border bg-muted/40 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            {placementLabel(project.featured)}
+          </span>
+        </div>
+        <p>{project.statusNote}</p>
+        <p className="text-sm text-muted-foreground">{project.audience}</p>
+      </SectionBlock>
+
+      {project.roadmap.length > 0 && (
+        <SectionBlock eyebrow="what I would improve next" title="Roadmap">
+          <ul className="space-y-2">
+            {project.roadmap.map((item, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </SectionBlock>
+      )}
+
+      <SectionBlock eyebrow="how it could make money" title="Monetization">
+        <p>{project.monetization}</p>
+      </SectionBlock>
     </div>
   );
 }
 
-// ─── Tech Stack Card ───
 function TechStackCard({ tech }: { tech: string[] }) {
   return (
-    <div className="rounded-lg border border-border bg-card shadow-panel">
+    <div className="rounded-xl border border-border bg-card shadow-panel">
       <div className="border-b border-border px-4 py-3">
         <span className="font-mono text-[11px] uppercase tracking-wider text-syntax-keyword">
           tech stack
@@ -442,16 +611,17 @@ function TechStackCard({ tech }: { tech: string[] }) {
   );
 }
 
-// ─── Details Card ───
 function DetailsCard({ project }: { project: Project }) {
   const rows: { label: string; value: string }[] = [
     { label: 'Category', value: CATEGORY_LABEL[project.category] ?? project.category },
-    { label: 'Status', value: statusLabel(project.featured) },
+    { label: 'Placement', value: placementLabel(project.featured) },
+    { label: 'Lifecycle', value: statusText(project.status) },
     { label: 'Year', value: String(project.year) },
+    { label: 'Audience', value: project.audience },
   ];
 
   return (
-    <div className="rounded-lg border border-border bg-card shadow-panel">
+    <div className="rounded-xl border border-border bg-card shadow-panel">
       <div className="border-b border-border px-4 py-3">
         <span className="font-mono text-[11px] uppercase tracking-wider text-syntax-keyword">
           details
@@ -459,9 +629,11 @@ function DetailsCard({ project }: { project: Project }) {
       </div>
       <div className="divide-y divide-border">
         {rows.map((row) => (
-          <div key={row.label} className="flex items-center justify-between px-4 py-2.5">
+          <div key={row.label} className="flex items-start justify-between gap-4 px-4 py-2.5">
             <span className="font-mono text-[11px] text-muted-foreground">{row.label}</span>
-            <span className="font-mono text-[12px] text-syntax-string">{row.value}</span>
+            <span className="text-right font-mono text-[12px] leading-relaxed text-syntax-string">
+              {row.value}
+            </span>
           </div>
         ))}
       </div>
@@ -469,14 +641,27 @@ function DetailsCard({ project }: { project: Project }) {
   );
 }
 
-// ─── More Projects Card ───
-function MoreProjectsCard({
-  current,
-  onOpen,
-}: {
-  current: Project;
-  onOpen: (tab: OpenTab) => void;
-}) {
+function ProofCard({ project }: { project: Project }) {
+  return (
+    <div className="rounded-xl border border-border bg-card shadow-panel">
+      <div className="border-b border-border px-4 py-3">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-syntax-keyword">
+          proof
+        </span>
+      </div>
+      <div className="space-y-2 px-4 py-4">
+        {project.proof.map((item) => (
+          <div key={item} className="flex items-start gap-2 text-[13px] leading-relaxed">
+            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MoreProjectsCard({ current, onOpen }: { current: Project; onOpen: (tab: OpenTab) => void }) {
   const others = projects
     .filter((p) => p.slug !== current.slug)
     .sort((a, b) => {
@@ -486,10 +671,10 @@ function MoreProjectsCard({
     .slice(0, 4);
 
   return (
-    <div className="rounded-lg border border-border bg-card shadow-panel">
+    <div className="rounded-xl border border-border bg-card shadow-panel">
       <div className="border-b border-border px-4 py-3">
         <span className="font-mono text-[11px] uppercase tracking-wider text-syntax-keyword">
-          more projects
+          similar projects
         </span>
       </div>
       <div className="divide-y divide-border">
@@ -525,26 +710,17 @@ function MoreProjectsCard({
   );
 }
 
-// ─── Right Rail ───
-function RightRail({
-  project,
-  currentSlug,
-  onOpen,
-}: {
-  project: Project;
-  currentSlug: string;
-  onOpen: (tab: OpenTab) => void;
-}) {
+function RightRail({ project, onOpen }: { project: Project; onOpen: (tab: OpenTab) => void }) {
   return (
     <aside className="flex flex-col gap-4">
       <TechStackCard tech={project.tech} />
       <DetailsCard project={project} />
+      <ProofCard project={project} />
       <MoreProjectsCard current={project} onOpen={onOpen} />
     </aside>
   );
 }
 
-// ─── Main Project Pane ───
 export function ProjectPane({ slug }: { slug: string }) {
   const project = projects.find((p) => p.slug === slug);
   const { open } = useTabs();
@@ -559,7 +735,7 @@ export function ProjectPane({ slug }: { slug: string }) {
       <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-8 sm:px-10">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
           <AboutSection project={project} />
-          <RightRail project={project} currentSlug={slug} onOpen={open} />
+          <RightRail project={project} onOpen={open} />
         </div>
       </div>
     </div>
