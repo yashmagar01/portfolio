@@ -176,11 +176,11 @@ export function PersonalHero() {
           </Link>
         </div>
 
-        {/* Featured Project Previews: horizontal scroll-snap on mobile, 3-column on desktop */}
+        {/* Featured Project Previews: horizontal scroll-snap on mobile/tablet, 3-column on desktop */}
         <div
           role="region"
           aria-label="Selected projects"
-          className="ide-scrollbar mx-auto mt-2.5 flex max-w-5xl snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:items-stretch md:gap-4 md:overflow-visible md:pb-0"
+          className="ide-scrollbar mx-auto mt-2.5 flex max-w-5xl snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-4 lg:overflow-visible lg:pb-0"
         >
           {selectedProjects.map((project) => {
             const previewImage = project.screenshots?.[0] ?? project.bannerImage;
@@ -197,7 +197,7 @@ export function PersonalHero() {
                     kind: 'file',
                   })
                 }
-                className="group flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-[8px] border border-white/12 bg-white/[0.03] text-left transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 md:w-auto"
+                className="group flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-[8px] border border-white/12 bg-white/[0.03] text-left transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 lg:w-auto"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-950">
                   {previewImage ? (
