@@ -1,5 +1,16 @@
 export type ProjectCategory = 'web' | 'mobile' | 'tool' | 'ai' | 'learning';
 export type ProjectLifecycle = 'shipped' | 'maintained' | 'beta' | 'paused' | 'archived';
+export type ProjectClassification =
+  'featured' | 'development-hell' | 'learning-archive' | 'open-source' | 'record';
+export type ProjectCollection = Exclude<ProjectClassification, 'featured'>;
+
+export interface ProjectPullRequest {
+  number: number;
+  title: string;
+  url: string;
+  status: 'merged' | 'closed';
+  work: string;
+}
 
 export interface Project {
   slug: string;
@@ -31,6 +42,14 @@ export interface Project {
   };
   /** What was actually done on a fork or collaborative repo. */
   contribution?: string;
+  /** Upstream pull requests, including closed proposals. Never mark closed as merged. */
+  pullRequests?: ProjectPullRequest[];
+  /** Explicit collection when lifecycle and featured placement cannot express it. */
+  collection?: ProjectCollection;
+  /** Links to the private client case-study record that gates publication. */
+  clientCaseStudySlug?: string;
+  /** Reconciliation note for unverified, external or unlinked repositories. */
+  inventoryNote?: string;
 }
 
 export const projects: Project[] = [
@@ -124,6 +143,7 @@ export const projects: Project[] = [
     category: 'web',
     repoUrl: 'https://github.com/yashmagar01/Anicafe',
     liveUrl: 'https://anicafe-hazel.vercel.app',
+    clientCaseStudySlug: 'anicafe',
     featured: true,
     year: 2026,
     status: 'beta',
@@ -161,6 +181,7 @@ export const projects: Project[] = [
     category: 'web',
     repoUrl: 'https://github.com/yashmagar01/shalini-travels',
     liveUrl: 'https://shalini-travels.vercel.app',
+    clientCaseStudySlug: 'shalini-travels',
     featured: true,
     year: 2026,
     status: 'beta',
@@ -310,6 +331,8 @@ export const projects: Project[] = [
       'React + Vite on the front, Node/Express and MongoDB Atlas behind it, and Socket.IO for the live game state. Auth, quiz management, live play, and results were split across four modules and integrated together.',
     tech: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
     category: 'web',
+    inventoryNote:
+      'No repository URL or live demo has been supplied. Nothing is linked rather than guessing a URL.',
     featured: true,
     year: 2026,
     status: 'beta',
@@ -349,6 +372,7 @@ export const projects: Project[] = [
     category: 'web',
     repoUrl: 'https://github.com/yashmagar01/annapurnanand',
     liveUrl: 'https://annapurnanand.vercel.app',
+    clientCaseStudySlug: 'annapurnanand',
     featured: false,
     year: 2026,
     status: 'paused',
@@ -594,33 +618,38 @@ export const projects: Project[] = [
     slug: 'history-of-networking',
     file: 'history-of-networking.html',
     title: 'History of Networking',
-    tagline: 'A 1G-to-6G walkthrough of networking history and the people behind it.',
+    tagline:
+      'A networking-history site that started as an experiment with Lovable and AI website builders.',
     description:
-      'An educational static site covering the evolution of computer networking from 1G to 6G, with profiles of inventors and key milestones. Each generation gets its own page and visual treatment.',
+      'I built this to find out how far Lovable and AI website builders could take a real site. It began as something for friends to read, then became a place to refine prompts, try UIverse components and canvas effects, and learn where generated code stops being yours. The published site covers mobile generations 1G–6G and five computer generations, with innovator profiles. Elements such as the interactive timeline and future-prediction sections were intended additions; they are not claimed as finished work.',
     problem:
-      'Networking history is scattered across long articles and slide decks. A student needs a single, scannable timeline.',
+      'I was curious whether prompt-driven tools could produce more than a landing page, and friends needed a readable way into networking history that was not another slide deck.',
     approach:
-      'Static HTML pages (1g.html through 6g.html) with CSS and JavaScript, plus innovator profiles. Small enough to load fast, complete enough to study from.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+      'Started in Lovable, iterated on prompts until the structure and visual direction held together, then brought in UIverse components and canvas experiments. The result is a static HTML/CSS/JavaScript site rather than a framework build. The main lesson was code ownership: generated output is easy to start and harder to control, so the working copy had to become something I could read and maintain.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Lovable', 'UIverse'],
     category: 'learning',
+    collection: 'learning-archive',
     repoUrl: 'https://github.com/yashmagar01/History_of_Networking',
     liveUrl: 'https://hoistory-of-newtworking.vercel.app',
     featured: false,
     year: 2025,
     status: 'archived',
-    statusNote: 'Course resource; content is complete and no longer updated.',
-    audience: 'Students learning networking fundamentals.',
+    statusNote:
+      'Experiment concluded and archived. The generation pages and innovator profiles are live; the interactive timeline and future-prediction sections remain intentions, not delivered features.',
+    audience: 'Friends and students who wanted a readable introduction to networking history.',
     proof: [
-      'Six generation pages from 1G to 6G',
-      'Profiles of key innovators',
-      'Complete static site with no build step',
+      'Pages for mobile generations 1G through 6G',
+      'Pages for computer generations 1 through 5',
+      'Innovator profiles and a working static index',
     ],
-    roadmap: ['Keep as coursework archive; no further work planned.'],
-    monetization: 'Educational archive; no monetization.',
+    roadmap: [
+      'No further work planned. The interactive timeline, particles and future-prediction sections were exploratory intentions, not commitments.',
+    ],
+    monetization: 'Learning experiment; no monetization.',
     highlights: [
-      '1G through 6G in one timeline',
-      'Innovator profiles alongside the technology',
-      'Fast, dependency-free static pages',
+      'Prompt refinement as the real craft, not one-shot generation',
+      'UIverse and canvas experimentation inside a static site',
+      'Learned where AI builders stop and code ownership begins',
     ],
   },
   {
@@ -1139,6 +1168,8 @@ export const projects: Project[] = [
     category: 'web',
     repoUrl: 'https://github.com/YashDate31/GPA-S-LMS',
     liveUrl: 'https://gpa-s-lms.onrender.com',
+    inventoryNote:
+      'Collaborative college project owned by YashDate31, not a Yash-owned repository.',
     featured: false,
     year: 2026,
     status: 'shipped',
@@ -1171,6 +1202,7 @@ export const projects: Project[] = [
     tech: ['React', 'Node.js', 'MongoDB', 'Cloudinary'],
     category: 'web',
     repoUrl: 'https://github.com/AryanPohakar20/Nexcart-E-Commerce',
+    inventoryNote: 'Collaborative build owned by AryanPohakar20, not a Yash-owned repository.',
     featured: false,
     year: 2026,
     status: 'paused',
@@ -1322,6 +1354,16 @@ export const projects: Project[] = [
       url: 'https://github.com/firstcontributions/first-contributions',
     },
     contribution: 'Added my name to Contributors.md in PR #106081.',
+    pullRequests: [
+      {
+        number: 106081,
+        title: 'Add yash ajay magar to Contributors list',
+        url: 'https://github.com/firstcontributions/first-contributions/pull/106081',
+        status: 'merged',
+        work: 'Added the contributor entry; the upstream maintainers merged it.',
+      },
+    ],
+    collection: 'open-source',
     featured: false,
     year: 2025,
     status: 'shipped',
@@ -1345,13 +1387,13 @@ export const projects: Project[] = [
     file: 'irys-stateful-swarms.py',
     title: 'IRYS Stateful Swarms',
     tagline:
-      'Fork of a swarm-based document-analysis system; contributed entity resolution and convergence work.',
+      'Fork of a swarm-based document-analysis system; six upstream proposals, all closed unmerged.',
     description:
       'IRYS analyzes long documents with stateful swarms of LLM agents. The system supports multiple providers (Google, Anthropic, OpenAI), an MCP server, legal benchmark tooling, and document ingestion for PDF, Excel, and Word files.',
     problem:
       'Long-document analysis needs multiple agents to converge on an answer without repeating work, drifting, or losing entities across documents.',
     approach:
-      'Python 3.12+ with provider SDKs, MCP tools, and a swarm architecture. My merged PRs added cross-document entity resolution, entropy-based convergence detection, and token-aware blackboard compression.',
+      'Python 3.12+ with provider SDKs, MCP tools, and a swarm architecture. I opened six upstream pull requests proposing entity resolution, entropy-based convergence, blackboard compression, integration, verb-specific prompts, and analytical steering. The upstream maintainer closed all six without merging them, so none of this work is part of upstream.',
     tech: ['Python', 'MCP', 'Google Gemini', 'Anthropic', 'OpenAI'],
     category: 'ai',
     repoUrl: 'https://github.com/yashmagar01/irys-stateful-swarms',
@@ -1360,23 +1402,71 @@ export const projects: Project[] = [
       url: 'https://github.com/dl1683/irys-stateful-swarms',
     },
     contribution:
-      'Three merged PRs: cross-document entity resolution (#1), entropy-based convergence (#2), token-aware blackboard compression (#3).',
+      'Opened six upstream proposals (#28–#33). All are closed and unmerged; no proposed code from these pull requests was merged upstream.',
+    pullRequests: [
+      {
+        number: 28,
+        title: 'Entity Resolution',
+        url: 'https://github.com/dl1683/irys-stateful-swarms/pull/28',
+        status: 'closed',
+        work: 'Proposed deterministic cross-document entity resolution for near-duplicate company names.',
+      },
+      {
+        number: 29,
+        title: 'Entropy Convergence',
+        url: 'https://github.com/dl1683/irys-stateful-swarms/pull/29',
+        status: 'closed',
+        work: 'Proposed a three-signal convergence verdict to replace the inert gap check.',
+      },
+      {
+        number: 30,
+        title: 'Compression',
+        url: 'https://github.com/dl1683/irys-stateful-swarms/pull/30',
+        status: 'closed',
+        work: 'Proposed token-aware blackboard clustering and selection.',
+      },
+      {
+        number: 31,
+        title: 'Integration',
+        url: 'https://github.com/dl1683/irys-stateful-swarms/pull/31',
+        status: 'closed',
+        work: 'Proposed wiring entity resolution, convergence and compression into the main loop.',
+      },
+      {
+        number: 32,
+        title: 'Verb-specific prompts',
+        url: 'https://github.com/dl1683/irys-stateful-swarms/pull/32',
+        status: 'closed',
+        work: 'Proposed separate worker prompt templates for draft, analyze, extract, compare and identify verbs.',
+      },
+      {
+        number: 33,
+        title: 'Analytical Steering',
+        url: 'https://github.com/dl1683/irys-stateful-swarms/pull/33',
+        status: 'closed',
+        work: 'Proposed activating analytical_steering() on a proactive cadence.',
+      },
+    ],
+    collection: 'open-source',
     featured: false,
     year: 2026,
     status: 'paused',
-    statusNote: 'Contributions merged; the fork is not actively maintained.',
+    statusNote:
+      'All six upstream proposals were closed without merge. The fork is not actively maintained.',
     audience: 'Teams analyzing long legal or research documents with LLM agents.',
     proof: [
-      'Three merged pull requests',
-      'Entity resolution for near-duplicate company names',
-      'Entropy-based convergence with a three-signal verdict',
+      'Six upstream proposals opened (#28–#33)',
+      'Every proposal is closed and unmerged',
+      'Entity resolution, entropy convergence and compression work remains local only',
     ],
-    roadmap: ['Follow upstream and contribute further when the swarm API settles.'],
+    roadmap: [
+      'No further upstream work planned. Closed proposals are documented here rather than presented as merged contributions.',
+    ],
     monetization: 'Upstream research project; no local monetization.',
     highlights: [
-      'Real merged contributions, not a drive-by fork',
-      'Cross-document entity resolution',
-      'Token-aware context compression',
+      'Six documented upstream proposals, none merged',
+      'Cross-document entity resolution and convergence designs',
+      'Token-aware context compression experiments',
     ],
   },
   {
@@ -1531,6 +1621,7 @@ export const projects: Project[] = [
     },
     contribution:
       'Added Telegram connection monitoring and auto-reconnect hooks; fixed the PDF streaming port conflict (v1.1.9).',
+    collection: 'open-source',
     featured: false,
     year: 2026,
     status: 'paused',
@@ -1550,3 +1641,36 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export function classifyProject(project: Project): ProjectClassification {
+  if (project.collection) return project.collection;
+  if (project.featured) return 'featured';
+  if (project.category === 'learning') return 'learning-archive';
+  if (project.forkOf && project.contribution && !/^No local commits/i.test(project.contribution)) {
+    return 'open-source';
+  }
+  return 'record';
+}
+
+export function isProjectActive(project: Project): boolean {
+  return (
+    project.status === 'shipped' || project.status === 'maintained' || project.status === 'beta'
+  );
+}
+
+export type ProjectOwnership = 'owned' | 'fork' | 'collaborative' | 'unlinked';
+
+export function projectOwnership(project: Project): ProjectOwnership {
+  if (project.forkOf) return 'fork';
+  if (!project.repoUrl) return 'unlinked';
+  const owner = project.repoUrl.match(/github\.com\/([^/]+)\//i)?.[1];
+  return owner && owner.toLowerCase() !== 'yashmagar01' ? 'collaborative' : 'owned';
+}
+
+/** Client-linked records stay hidden until the matching case study is publishable. */
+export function isProjectPublished(
+  project: Project,
+  publicCaseStudySlugs: ReadonlySet<string>
+): boolean {
+  return !project.clientCaseStudySlug || publicCaseStudySlugs.has(project.clientCaseStudySlug);
+}

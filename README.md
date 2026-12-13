@@ -15,11 +15,11 @@ This portfolio is built as a VS Code 2025-style interface — complete with an e
 - 🏠 **README** — IDE homepage / personal introduction
 - 🛠️ **Skills** — Languages, frameworks, and tools
 - 🎓 **Education** — Academic background
-- 🚀 **Projects** — Featured work + archive *(also at `/projects`)*
-- 💼 **Freelancing** — Client case studies *(at `/freelancing`)*
-- 📝 **Blog** — Essays and notes *(at `/blog`)*
-- 🎬 **Vlogs** — Short-form video *(at `/vlogs`, awaiting first episodes)*
-- ✉️ **Contact** — Message form + social links *(also at `/contact`)*
+- 🚀 **Projects** — Featured work + archive _(also at `/projects`)_
+- 💼 **Freelancing** — Client case studies _(at `/freelancing`)_
+- 📝 **Blog** — Essays and notes _(at `/blog`)_
+- 🎬 **Vlogs** — Short-form video _(at `/vlogs`, awaiting first episodes)_
+- ✉️ **Contact** — Message form + social links _(also at `/contact`)_
 - 🔍 **Search** — Full-text search across all content
 
 The IDE remains the homepage. Every section above also has a real URL that can be
@@ -30,17 +30,17 @@ opened, refreshed and shared: `/about`, `/projects`, `/freelancing`, `/blog`,
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | [TanStack Start](https://tanstack.com/start) (React Router v7 + SSR) |
-| UI | [React 19](https://react.dev) |
-| Styling | [Tailwind CSS v4](https://tailwindcss.com) |
-| Language | [TypeScript](https://www.typescriptlang.org) |
-| Animations | [Motion](https://motion.dev) (framer-motion v11+) |
-| Components | [shadcn/ui](https://ui.shadcn.com) |
-| Icons | [Lucide React](https://lucide.dev) |
-| Typography | Inter + JetBrains Mono (Google Fonts) |
-| Deployment | Cloudflare Workers (via TanStack Start SSR adapter) |
+| Layer      | Technology                                                           |
+| ---------- | -------------------------------------------------------------------- |
+| Framework  | [TanStack Start](https://tanstack.com/start) (React Router v7 + SSR) |
+| UI         | [React 19](https://react.dev)                                        |
+| Styling    | [Tailwind CSS v4](https://tailwindcss.com)                           |
+| Language   | [TypeScript](https://www.typescriptlang.org)                         |
+| Animations | [Motion](https://motion.dev) (framer-motion v11+)                    |
+| Components | [shadcn/ui](https://ui.shadcn.com)                                   |
+| Icons      | [Lucide React](https://lucide.dev)                                   |
+| Typography | Inter + JetBrains Mono (Google Fonts)                                |
+| Deployment | Cloudflare Workers (via TanStack Start SSR adapter)                  |
 
 ---
 
@@ -55,6 +55,9 @@ npm run dev
 
 # Build for production
 npm run build
+
+# Generate sitemap (requires Node 22+ for --experimental-strip-types)
+npm run sitemap
 ```
 
 ---

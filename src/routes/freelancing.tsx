@@ -7,7 +7,7 @@ export const Route = createFileRoute('/freelancing')({
     seo({
       title: 'Freelancing & Client Work — Yash Ajay Magar',
       description:
-        'Selected client work by Yash Ajay Magar: booking platforms, offline-first billing and brand storefronts, with the problem, work performed and verified outcomes.',
+        'Client work by Yash Ajay Magar, published only after written owner permission. Pending records remain private.',
       path: '/freelancing',
       type: 'profile',
     }),

@@ -1,5 +1,5 @@
 import type { OpenTab } from './tabs-context';
-import { projects } from '@/data/projects';
+import { publishedProjects } from '@/data/publication';
 import { posts } from '@/data/blog';
 import { vlogs } from '@/data/vlogs';
 
@@ -61,7 +61,13 @@ export function fileIdForPath(pathname: string): string {
   const known = STATIC_ROUTES[clean];
   if (known) return known;
   const match = clean.match(/^\/(projects|blog|vlogs)\/([^/]+)$/);
-  if (match) return `${match[1]}/${match[2]}`;
+  if (match) {
+    const [, folder, slug] = match;
+    if (folder === 'projects' && !publishedProjects.some((p) => p.slug === slug)) {
+      return HOME_FILE_ID;
+    }
+    return `${folder}/${slug}`;
+  }
   return HOME_FILE_ID;
 }
 
@@ -70,7 +76,7 @@ export function tabForFileId(id: string): OpenTab {
   const [folder, ...rest] = id.split('/');
   const slug = rest.join('/');
   if (slug && folder === 'projects') {
-    const project = projects.find((p) => p.slug === slug);
+    const project = publishedProjects.find((p) => p.slug === slug);
     if (project) return { id, label: project.file, path: `projects/${project.file}`, kind: 'file' };
   }
   if (slug && folder === 'blog') {

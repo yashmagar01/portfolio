@@ -1,11 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { ProjectPane } from '@/components/ide/panes/ProjectPanes';
-import { projects } from '@/data/projects';
+import { publishedProjects } from '@/data/publication';
 import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/projects/$slug')({
   loader: ({ params }) => {
-    const project = projects.find((p) => p.slug === params.slug);
+    const project = publishedProjects.find((p) => p.slug === params.slug);
     if (!project) throw notFound();
     return { project };
   },

@@ -1,12 +1,12 @@
 import { Github, ExternalLink, ArrowUpRight } from 'lucide-react';
-import { projects } from '@/data/projects';
+import { publishedProjects } from '@/data/publication';
 
 interface RelatedProjectsProps {
   relatedSlugs: string[];
 }
 
 export function RelatedProjects({ relatedSlugs }: RelatedProjectsProps) {
-  const related = projects.filter((p) => relatedSlugs.includes(p.slug));
+  const related = publishedProjects.filter((p) => relatedSlugs.includes(p.slug));
 
   if (related.length === 0) return null;
 

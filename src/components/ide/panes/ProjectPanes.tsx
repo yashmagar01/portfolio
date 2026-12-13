@@ -16,7 +16,16 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { projects, type Project, type ProjectLifecycle } from '@/data/projects';
+import { publishedProjects } from '@/data/publication';
+import {
+  classifyProject,
+  isProjectActive,
+  projects,
+  projectOwnership,
+  type Project,
+  type ProjectClassification,
+  type ProjectLifecycle,
+} from '@/data/projects';
 import { useTabs, type OpenTab } from '@/lib/ide/tabs-context';
 import { CommentCaption, EditorContainer, Item, KeywordLabel } from './editor-shell';
 
@@ -65,8 +74,16 @@ function lifecycleMeta(status: ProjectLifecycle) {
   return LIFECYCLE_META[status] ?? LIFECYCLE_META.archived;
 }
 
-function placementLabel(featured: boolean) {
-  return featured ? 'featured' : 'archive';
+const CLASSIFICATION_META: Record<ProjectClassification, { label: string; note: string }> = {
+  featured: { label: 'featured', note: 'portfolio picks' },
+  'development-hell': { label: 'development hell', note: 'unfinished builds' },
+  'learning-archive': { label: 'learning archive', note: 'coursework and first steps' },
+  'open-source': { label: 'open-source', note: 'upstream contributions' },
+  record: { label: 'record', note: 'other catalogue entries' },
+};
+
+function classificationLabel(project: Project) {
+  return CLASSIFICATION_META[classifyProject(project)].label;
 }
 
 export function ProjectsIndexPane() {
@@ -74,11 +91,16 @@ export function ProjectsIndexPane() {
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [filter, setFilter] = useState<string | null>(null);
 
-  const tags = useMemo(() => Array.from(new Set(projects.map((p) => p.category))), []);
-  const shown = filter ? projects.filter((p) => p.category === filter) : projects;
-  const featured = shown.filter((p) => p.featured);
-  const archived = shown.filter((p) => !p.featured);
-  const activeCount = projects.filter((p) => p.status !== 'archived').length;
+  const tags = useMemo(() => Array.from(new Set(publishedProjects.map((p) => p.category))), []);
+  const shown = filter ? publishedProjects.filter((p) => p.category === filter) : publishedProjects;
+  const featured = shown.filter((p) => classifyProject(p) === 'featured');
+  const openSource = shown.filter((p) => classifyProject(p) === 'open-source');
+  const learning = shown.filter((p) => classifyProject(p) === 'learning-archive');
+  const developmentHell = shown.filter((p) => classifyProject(p) === 'development-hell');
+  const records = shown.filter((p) => classifyProject(p) === 'record');
+  const activeCount = publishedProjects.filter(isProjectActive).length;
+  const archivedCount = publishedProjects.filter((p) => p.status === 'archived').length;
+  const withheldCount = projects.length - publishedProjects.length;
 
   return (
     <EditorContainer>
@@ -89,8 +111,8 @@ export function ProjectsIndexPane() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Projects</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {projects.length} repositories · {featured.length} featured · {archived.length} in
-            archive
+            {publishedProjects.length} portfolio records · {activeCount} active · {archivedCount}{' '}
+            archived · {projects.length - publishedProjects.length} withheld
           </p>
         </div>
         <div className="flex items-center gap-1 rounded-md border border-border p-0.5">
@@ -119,18 +141,46 @@ export function ProjectsIndexPane() {
 
       <Item className="mt-2">
         <CommentCaption>
-          play-store-style listing: strong hero, quick proof, then the deeper story.
+          portfolio records, not a GitHub repository count · {withheldCount} client records withheld
+          pending written permission · inventory reconciliation ongoing
         </CommentCaption>
       </Item>
 
-      <Item className="mt-4 grid gap-3 sm:grid-cols-3">
+      <Item className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryCard
-          label="active"
-          value={String(activeCount)}
-          note="shipping, maintained, or beta"
+          label="published"
+          value={String(publishedProjects.length)}
+          note="public portfolio records"
         />
-        <SummaryCard label="featured" value={String(featured.length)} note="portfolio picks" />
-        <SummaryCard label="archive" value={String(archived.length)} note="older or paused work" />
+        <SummaryCard
+          label="featured"
+          value={String(publishedProjects.filter((p) => classifyProject(p) === 'featured').length)}
+          note="portfolio picks"
+        />
+        <SummaryCard
+          label="open-source"
+          value={String(
+            publishedProjects.filter((p) => classifyProject(p) === 'open-source').length
+          )}
+          note="upstream contributions"
+        />
+        <SummaryCard
+          label="learning"
+          value={String(
+            publishedProjects.filter((p) => classifyProject(p) === 'learning-archive').length
+          )}
+          note="coursework and first steps"
+        />
+      </Item>
+
+      <Item className="mt-3 flex items-center gap-2 text-[12px] text-muted-foreground">
+        <span className="font-mono">{projects.length}</span>
+        <span>total catalogue entries</span>
+        <span className="mx-1">·</span>
+        <span className="font-mono">{projects.length - publishedProjects.length}</span>
+        <span>withheld (pending client consent)</span>
+        <span className="mx-1">·</span>
+        <span>inventory reconciliation ongoing</span>
       </Item>
 
       <Item className="mt-4 flex flex-wrap gap-1.5">
@@ -165,15 +215,32 @@ export function ProjectsIndexPane() {
         </Item>
       )}
 
-      {archived.length > 0 && (
-        <Item className="mt-10">
-          <SectionHeader Icon={Archive} label="archive" />
-          <div className="mt-3 flex flex-col gap-1.5">
-            {archived.map((p) => (
-              <ProjectRow key={p.slug} project={p} onOpen={open} muted />
-            ))}
-          </div>
-        </Item>
+      {[
+        {
+          key: 'open-source',
+          label: 'open-source contributions',
+          items: openSource,
+          Icon: GitFork,
+        },
+        { key: 'learning-archive', label: 'learning archive', items: learning, Icon: Archive },
+        {
+          key: 'development-hell',
+          label: 'development hell',
+          items: developmentHell,
+          Icon: Sparkles,
+        },
+        { key: 'record', label: 'other records', items: records, Icon: List },
+      ].map(({ key, label, items, Icon }) =>
+        items.length > 0 ? (
+          <Item key={key} className="mt-10">
+            <SectionHeader Icon={Icon} label={label} />
+            <div className="mt-3 flex flex-col gap-1.5">
+              {items.map((p) => (
+                <ProjectRow key={p.slug} project={p} onOpen={open} />
+              ))}
+            </div>
+          </Item>
+        ) : null
       )}
     </EditorContainer>
   );
@@ -271,7 +338,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (t: OpenTa
           {status.label}
         </span>
         <span className="rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-          {placementLabel(project.featured)}
+          {classificationLabel(project)}
         </span>
         {project.forkOf && (
           <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
@@ -341,7 +408,7 @@ function ProjectRow({
           {status.label}
         </span>
         <span className="hidden sm:inline rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-          {placementLabel(project.featured)}
+          {classificationLabel(project)}
         </span>
         {project.forkOf && (
           <span className="hidden items-center gap-1 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-flex">
@@ -388,7 +455,8 @@ function HeroBanner({ project }: { project: Project }) {
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-6 pt-20 sm:px-10 sm:pt-24">
         <div className="max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/70">
-            # projects/{project.featured ? '' : 'archive/'}
+            # projects/
+            {classifyProject(project) === 'featured' ? '' : `${classifyProject(project)}/`}
             {project.file}
           </p>
 
@@ -421,7 +489,7 @@ function HeroBanner({ project }: { project: Project }) {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
               <Sparkles className="h-3 w-3" />
-              {placementLabel(project.featured)}
+              {classificationLabel(project)}
             </span>
           </div>
 
@@ -604,7 +672,7 @@ function AboutSection({ project }: { project: Project }) {
             {project.status}
           </span>
           <span className="rounded-full border border-border bg-muted/40 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-            {placementLabel(project.featured)}
+            {classificationLabel(project)}
           </span>
         </div>
         <p>{project.statusNote}</p>
@@ -656,7 +724,8 @@ function TechStackCard({ tech }: { tech: string[] }) {
 function DetailsCard({ project }: { project: Project }) {
   const rows: { label: string; value: string }[] = [
     { label: 'Category', value: CATEGORY_LABEL[project.category] ?? project.category },
-    { label: 'Placement', value: placementLabel(project.featured) },
+    { label: 'Collection', value: classificationLabel(project) },
+    { label: 'Ownership', value: projectOwnership(project) },
     { label: 'Lifecycle', value: statusText(project.status) },
     { label: 'Year', value: String(project.year) },
     { label: 'Audience', value: project.audience },
@@ -702,6 +771,49 @@ function DetailsCard({ project }: { project: Project }) {
           </p>
         </div>
       )}
+      {project.pullRequests && project.pullRequests.length > 0 && (
+        <div className="border-t border-border px-4 py-3">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            upstream pull requests
+          </p>
+          <ul className="mt-2 space-y-2">
+            {project.pullRequests.map((pr) => (
+              <li key={pr.number} className="text-[12.5px] leading-relaxed">
+                <a
+                  href={pr.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-primary hover:underline"
+                >
+                  #{pr.number}
+                </a>{' '}
+                <span className="text-foreground/85">{pr.title}</span>{' '}
+                <span
+                  className={cn(
+                    'rounded-full border px-1.5 py-0.5 font-mono text-[10px]',
+                    pr.status === 'merged'
+                      ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                      : 'border-muted-foreground/30 bg-muted/60 text-muted-foreground'
+                  )}
+                >
+                  {pr.status}
+                </span>
+                <p className="mt-0.5 text-muted-foreground">{pr.work}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {project.inventoryNote && (
+        <div className="border-t border-border px-4 py-3">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            inventory note
+          </p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-foreground/85">
+            {project.inventoryNote}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -733,7 +845,7 @@ function MoreProjectsCard({
   current: Project;
   onOpen: (tab: OpenTab) => void;
 }) {
-  const others = projects
+  const others = publishedProjects
     .filter((p) => p.slug !== current.slug)
     .sort((a, b) => {
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
@@ -793,7 +905,7 @@ function RightRail({ project, onOpen }: { project: Project; onOpen: (tab: OpenTa
 }
 
 export function ProjectPane({ slug }: { slug: string }) {
-  const project = projects.find((p) => p.slug === slug);
+  const project = publishedProjects.find((p) => p.slug === slug);
   const { open } = useTabs();
   if (!project) return <NotFoundPane path={`projects/${slug}`} />;
 

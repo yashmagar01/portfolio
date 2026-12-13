@@ -4,7 +4,8 @@ import { ChevronRight, Search as SearchIcon, Mail, Github, Linkedin, Twitter } f
 import { useTabs, type OpenTab } from '@/lib/ide/tabs-context';
 import { iconForFile, folderIcon } from '@/lib/ide/file-icons';
 import { profile } from '@/data/portfolio';
-import { projects } from '@/data/projects';
+import { classifyProject, projects } from '@/data/projects';
+import { publishedProjects } from '@/data/publication';
 import { posts } from '@/data/blog';
 import { vlogs } from '@/data/vlogs';
 import { cn } from '@/lib/utils';
@@ -26,8 +27,8 @@ function isFolder(n: FolderNode | FileNode): n is FolderNode {
 }
 
 function buildTree(): FolderNode {
-  const featured = projects.filter((p) => p.featured);
-  const archived = projects.filter((p) => !p.featured);
+  const featured = publishedProjects.filter((p) => classifyProject(p) === 'featured');
+  const records = publishedProjects.filter((p) => classifyProject(p) !== 'featured');
   return {
     name: 'yash-portfolio',
     defaultOpen: true,
@@ -52,11 +53,11 @@ function buildTree(): FolderNode {
             meta: p.tech[0],
           })),
           {
-            name: 'archive',
+            name: 'records',
             defaultOpen: false,
-            children: archived.map((p) => ({
+            children: records.map((p) => ({
               name: p.file,
-              path: `projects/archive/${p.file}`,
+              path: `projects/records/${p.file}`,
               id: `projects/${p.slug}`,
             })),
           },
@@ -333,7 +334,7 @@ function SidebarLink({ href, Icon, label }: { href: string; Icon: typeof Mail; l
 
 export function Sidebar() {
   const { sidebarView } = useTabs();
-  const projectItems = projects.map((p) => ({
+  const projectItems = publishedProjects.map((p) => ({
     id: `projects/${p.slug}`,
     label: p.file,
     path: `projects/${p.file}`,

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronRight } from 'lucide-react';
 import { useTabs } from '@/lib/ide/tabs-context';
 import { profile } from '@/data/portfolio';
-import { projects } from '@/data/projects';
+import { publishedProjects } from '@/data/publication';
 import { posts } from '@/data/blog';
 
 type Line = { kind: 'in' | 'out'; text: string };
@@ -23,7 +23,7 @@ function runCommand(input: string): string {
   if (cmd === 'whoami')
     return `${profile.name} — ${profile.role}\nbased in ${profile.location}. ${profile.tagline}.`;
   if (cmd.startsWith('projects')) {
-    return projects
+    return publishedProjects
       .filter((p) => p.featured)
       .map((p) => `  ${p.file.padEnd(28)} ${p.tagline}`)
       .join('\n');

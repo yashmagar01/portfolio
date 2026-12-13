@@ -41,16 +41,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://magar.xyz/projects/anicafe</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://magar.xyz/projects/shalini-travels</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://magar.xyz/projects/college-sahayak</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -67,11 +57,6 @@
   </url>
   <url>
     <loc>https://magar.xyz/projects/quizforge</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://magar.xyz/projects/annapurnanand</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

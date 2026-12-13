@@ -9,7 +9,7 @@ import {
   CommandList,
 } from '@/components/ui/command';
 import { useTabs } from '@/lib/ide/tabs-context';
-import { projects } from '@/data/projects';
+import { publishedProjects } from '@/data/publication';
 import { posts } from '@/data/blog';
 import { vlogs } from '@/data/vlogs';
 import { iconForFile } from '@/lib/ide/file-icons';
@@ -45,7 +45,7 @@ export function CommandPalette() {
           </CommandItem>
         </CommandGroup>
         <CommandGroup heading="Projects">
-          {projects.map((p) => {
+          {publishedProjects.map((p) => {
             const { Icon, color } = iconForFile(p.file);
             return (
               <CommandItem

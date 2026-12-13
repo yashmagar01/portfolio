@@ -1,5 +1,11 @@
 export type FreelancePermission = 'public' | 'pending';
 
+/** Written owner approval must be recorded before a record can be rendered. */
+export interface PublicationConsent {
+  confirmedAt: string;
+  evidence: string;
+}
+
 export interface CaseStudy {
   slug: string;
   client: string;
@@ -8,6 +14,8 @@ export interface CaseStudy {
   year: number;
   status: 'live' | 'in-progress';
   permission: FreelancePermission;
+  consent?: PublicationConsent;
+  permissionNote: string;
   summary: string;
   problem: string;
   solution: string;
@@ -20,9 +28,9 @@ export interface CaseStudy {
 }
 
 /**
- * Only verified details from the public project records in `projects.ts`.
- * No clients, quotes, metrics or outcomes are invented. Screenshots stay empty
- * until the owner supplies files and confirms publishing permission.
+ * Internal client-case-study records. Only records with both `permission:
+ * 'public'` and a written `consent` entry may be rendered; everything else is
+ * withheld from the site until the owner approves it in writing.
  */
 export const caseStudies: CaseStudy[] = [
   {
@@ -32,7 +40,9 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Travel & local transport',
     year: 2026,
     status: 'live',
-    permission: 'public',
+    permission: 'pending',
+    permissionNote:
+      'Previously listed as public; no written owner confirmation is stored in the repository, so it is withheld until that confirmation is recorded.',
     summary:
       'A cab booking platform with live fares, driver assignment and separate customer and admin accounts.',
     problem:
@@ -64,6 +74,8 @@ export const caseStudies: CaseStudy[] = [
     year: 2026,
     status: 'live',
     permission: 'pending',
+    permissionNote:
+      'Anonymised, but the client has not provided written permission for the live URL, repository or project details.',
     summary:
       'An offline-first cafe billing PWA with Marathi UI, table management, inventory and weekly reports.',
     problem:
@@ -94,7 +106,9 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Ayurveda & wellness retail',
     year: 2026,
     status: 'in-progress',
-    permission: 'public',
+    permission: 'pending',
+    permissionNote:
+      'Public linking was still an open question in Phase 1; no written owner confirmation is stored, so the record is withheld.',
     summary:
       'A premium brand system and storefront for an Ayurvedic Moringa range, with an admin dashboard for products, orders and inventory.',
     problem:
@@ -119,3 +133,14 @@ export const caseStudies: CaseStudy[] = [
     repoUrl: 'https://github.com/yashmagar01/annapurnanand',
   },
 ];
+
+/** A record is publishable only after both the flag and written consent exist. */
+export function isCaseStudyPublic(study: CaseStudy): boolean {
+  return (
+    study.permission === 'public' &&
+    Boolean(study.consent?.confirmedAt.trim()) &&
+    Boolean(study.consent?.evidence.trim())
+  );
+}
+
+export const publicCaseStudies = caseStudies.filter(isCaseStudyPublic);
