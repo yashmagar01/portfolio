@@ -25,6 +25,8 @@ export interface Project {
   repoUrl?: string;
   liveUrl?: string;
   featured: boolean;
+  /** Optional display order (lower = first) when featured on the homepage hero. */
+  featuredOrder?: number;
   year: number;
   highlights: string[];
   status: ProjectLifecycle;
