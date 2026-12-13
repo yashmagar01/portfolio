@@ -57,6 +57,7 @@ export const projects: Project[] = [
     slug: 'the-future-you',
     file: 'the-future-you.tsx',
     title: 'The Future You',
+    screenshots: ['/images/projects/the-future-you.png'],
     tagline: 'A private video-reflection companion that coaches confidence and communication.',
     description:
       'The Future You turns short daily video reflections into a timeline of how you speak, carry yourself, and sound over time. A fully local AI pipeline transcribes speech, reads posture, and classifies emotional tone, so sensitive recordings never need a third-party API.',
@@ -209,6 +210,7 @@ export const projects: Project[] = [
     slug: 'college-sahayak',
     file: 'college-sahayak.tsx',
     title: 'College Sahayak',
+    screenshots: ['/images/projects/college-sahayak.png'],
     tagline: 'A WhatsApp-first + web assistant for notices, syllabi, assignments, and exams.',
     description:
       'College Sahayak gives students one place to ask about college life. The same backend serves a WhatsApp chatbot and a web dashboard, with an admin surface for notices, files, and exam schedules.',

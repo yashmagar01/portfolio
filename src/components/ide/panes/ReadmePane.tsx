@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { profile } from '@/data/portfolio';
-import { CommentCaption, EditorContainer, Item, KeywordLabel } from './editor-shell';
+import { CommentCaption, EditorContainer, Item } from './editor-shell';
 import { PersonalHero } from './PersonalHero';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,54 +14,6 @@ import {
   User,
   Video,
 } from 'lucide-react';
-import { motion } from 'motion/react';
-
-function TypedHeadline({ text }: { text: string }) {
-  const [done, setDone] = useState(false);
-  const words = text.split(' ');
-  return (
-    <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.05]">
-      <motion.span
-        initial="hidden"
-        animate="show"
-        onAnimationComplete={() => setDone(true)}
-        className="inline-block align-bottom"
-        variants={{
-          hidden: {},
-          show: { transition: { staggerChildren: 0.03, delayChildren: 0.04 } },
-        }}
-      >
-        {words.map((word, wi) => (
-          <span key={wi}>
-            <span className="inline-block whitespace-nowrap">
-              {word.split('').map((char, i) => (
-                <motion.span
-                  key={i}
-                  className="inline-block"
-                  variants={{
-                    hidden: { opacity: 0, x: -3 },
-                    show: {
-                      opacity: 1,
-                      x: 0,
-                      transition: { type: 'spring', stiffness: 500, damping: 35, mass: 0.6 },
-                    },
-                  }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-            </span>
-            {wi < words.length - 1 ? ' ' : null}
-          </span>
-        ))}
-      </motion.span>
-      <span
-        className={`ml-0.5 hidden h-[0.9em] w-[3px] translate-y-1 bg-primary align-baseline sm:inline-block ${done ? 'caret-blink' : ''}`}
-        aria-hidden
-      />
-    </h1>
-  );
-}
 
 const siteLinks = [
   {
@@ -111,35 +62,7 @@ export function ReadmePane() {
       </div>
 
       <EditorContainer>
-        <div
-          className={`grid gap-8 ${
-            profile.portrait ? 'sm:grid-cols-[minmax(0,1fr)_150px] sm:items-start' : ''
-          }`}
-        >
-          <div>
-            <Item>
-              <TypedHeadline text={`Hi, I'm ${profile.name}.`} />
-            </Item>
-            <Item className="mt-4">
-              <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                {profile.role}. Based in {profile.location} —{' '}
-                <span className="text-foreground">{profile.tagline}</span>.
-              </p>
-            </Item>
-          </div>
-
-          {profile.portrait && (
-            <Item className="sm:pt-1">
-              <img
-                src={profile.portrait}
-                alt={`Portrait of ${profile.name}`}
-                className="aspect-[4/5] w-full max-w-[150px] rounded-lg border border-border object-cover"
-              />
-            </Item>
-          )}
-        </div>
-
-        <Item className="mt-8">
+        <Item>
           <CommentCaption>the short version</CommentCaption>
         </Item>
         <Item>
