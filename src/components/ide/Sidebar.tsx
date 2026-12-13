@@ -32,6 +32,7 @@ function buildTree(): FolderNode {
     name: 'yash-portfolio',
     defaultOpen: true,
     children: [
+      { name: 'README.md', path: 'README.md', id: 'README.md' },
       {
         name: 'about',
         defaultOpen: true,
@@ -46,6 +47,7 @@ function buildTree(): FolderNode {
         name: 'projects',
         defaultOpen: true,
         children: [
+          { name: 'README.md', path: 'projects/README.md', id: 'projects/README.md' },
           ...featured.map((p) => ({
             name: p.file,
             path: `projects/${p.file}`,
@@ -64,29 +66,40 @@ function buildTree(): FolderNode {
         ],
       },
       {
+        name: 'freelancing',
+        defaultOpen: false,
+        children: [
+          { name: 'README.md', path: 'freelancing/README.md', id: 'freelancing/README.md' },
+        ],
+      },
+      {
         name: 'blog',
         defaultOpen: true,
-        children:
-          posts.length > 0
+        children: [
+          { name: 'README.md', path: 'blog/README.md', id: 'blog/README.md' },
+          ...(posts.length > 0
             ? posts.map((p) => ({
                 name: p.file,
                 path: `blog/${p.file}`,
                 id: `blog/${p.slug}`,
               }))
-            : [{ name: '— no posts yet', path: 'blog/', id: 'blog/' }],
+            : []),
+        ],
       },
       {
         name: 'vlogs',
         defaultOpen: false,
-        children:
-          vlogs.length > 0
+        children: [
+          { name: 'README.md', path: 'vlogs/README.md', id: 'vlogs/README.md' },
+          ...(vlogs.length > 0
             ? vlogs.map((v) => ({
                 name: v.file,
                 path: `vlogs/${v.file}`,
                 id: `vlogs/${v.slug}`,
                 meta: v.duration,
               }))
-            : [{ name: '— no vlogs yet', path: 'vlogs/', id: 'vlogs/' }],
+            : []),
+        ],
       },
       { name: 'contact.json', path: 'contact.json', id: 'contact.json' },
     ],
@@ -397,7 +410,7 @@ export function Sidebar() {
     id: `blog/${p.slug}`,
     label: p.file,
     path: `blog/${p.file}`,
-    meta: new Date(p.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+    meta: new Date(p.date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }),
     sub: p.excerpt,
   }));
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { TabsProvider, useTabs } from '@/lib/ide/tabs-context';
+import { Outlet } from '@tanstack/react-router';
+import { useTabs } from '@/lib/ide/tabs-context';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { TitleBar } from '@/components/ide/TitleBar';
 import { ActivityBar } from '@/components/ide/ActivityBar';
@@ -12,7 +13,6 @@ import { Terminal } from '@/components/ide/Terminal';
 import { CommandPalette } from '@/components/ide/CommandPalette';
 import { Toaster } from '@/components/ui/sonner';
 import { X, Search } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 function TrackScroll() {
   const { setCursor } = useTabs();
@@ -29,7 +29,8 @@ function TrackScroll() {
   return null;
 }
 
-function Workspace() {
+/** Global VS Code-style shell. Every route renders inside the editor pane. */
+export function Workspace() {
   const { sidebarOpen, mobileNavOpen, setMobileNavOpen, setPaletteOpen } = useTabs();
   const isMobile = useIsMobile();
 
@@ -147,38 +148,17 @@ function Workspace() {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <TabsBar isMobile={isMobile} />
-          <EditorPane isMobile={isMobile} />
+          <EditorPane isMobile={isMobile}>
+            <Outlet />
+          </EditorPane>
           <Terminal isMobile={isMobile} />
         </div>
       </div>
-
-      {/* Mobile FAB — command palette */}
-      {isMobile && !mobileNavOpen && (
-        <motion.button
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-          onClick={() => setPaletteOpen(true)}
-          className="fixed bottom-20 right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg"
-          aria-label="Open command palette"
-        >
-          <Search className="h-5 w-5" />
-        </motion.button>
-      )}
 
       <StatusBar />
       <CommandPalette />
       <TrackScroll />
       <Toaster position="bottom-right" />
     </div>
-  );
-}
-
-export function IDEWorkspace() {
-  return (
-    <TabsProvider>
-      <Workspace />
-    </TabsProvider>
   );
 }

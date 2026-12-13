@@ -344,7 +344,7 @@ export function Sidebar() {
     id: `blog/${p.slug}`,
     label: p.file,
     path: `blog/${p.file}`,
-    meta: new Date(p.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+    meta: new Date(p.date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }),
     sub: p.excerpt,
   }));
 

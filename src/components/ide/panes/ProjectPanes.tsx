@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronRight,
   ExternalLink,
+  GitFork,
   Github,
   LayoutGrid,
   List,
@@ -24,15 +25,22 @@ const CATEGORY_LABEL: Record<string, string> = {
   mobile: 'mobile',
   tool: 'tool',
   ai: 'ai',
+  learning: 'learning',
 };
 
 const LIFECYCLE_META: Record<ProjectLifecycle, { label: string; className: string }> = {
-  shipped: { label: 'shipped', className: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' },
+  shipped: {
+    label: 'shipped',
+    className: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  },
   maintained: {
     label: 'maintained',
     className: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300',
   },
-  beta: { label: 'beta', className: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300' },
+  beta: {
+    label: 'beta',
+    className: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  },
   paused: {
     label: 'paused',
     className: 'border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300',
@@ -49,6 +57,8 @@ const categoryGradients: Record<string, string> = {
     'linear-gradient(135deg, oklch(0.6 0.15 165) 0%, oklch(0.5 0.18 185) 50%, oklch(0.4 0.15 200) 100%)',
   tool: 'linear-gradient(135deg, oklch(0.65 0.18 75) 0%, oklch(0.55 0.22 55) 50%, oklch(0.45 0.2 35) 100%)',
   ai: 'linear-gradient(135deg, oklch(0.55 0.2 305) 0%, oklch(0.45 0.25 290) 50%, oklch(0.4 0.2 270) 100%)',
+  learning:
+    'linear-gradient(135deg, oklch(0.5 0.05 250) 0%, oklch(0.4 0.06 230) 50%, oklch(0.32 0.05 210) 100%)',
 };
 
 function lifecycleMeta(status: ProjectLifecycle) {
@@ -79,7 +89,8 @@ export function ProjectsIndexPane() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Projects</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {projects.length} repositories · {featured.length} featured · {archived.length} in archive
+            {projects.length} repositories · {featured.length} featured · {archived.length} in
+            archive
           </p>
         </div>
         <div className="flex items-center gap-1 rounded-md border border-border p-0.5">
@@ -113,7 +124,11 @@ export function ProjectsIndexPane() {
       </Item>
 
       <Item className="mt-4 grid gap-3 sm:grid-cols-3">
-        <SummaryCard label="active" value={String(activeCount)} note="shipping, maintained, or beta" />
+        <SummaryCard
+          label="active"
+          value={String(activeCount)}
+          note="shipping, maintained, or beta"
+        />
         <SummaryCard label="featured" value={String(featured.length)} note="portfolio picks" />
         <SummaryCard label="archive" value={String(archived.length)} note="older or paused work" />
       </Item>
@@ -164,15 +179,7 @@ export function ProjectsIndexPane() {
   );
 }
 
-function SummaryCard({
-  label,
-  value,
-  note,
-}: {
-  label: string;
-  value: string;
-  note: string;
-}) {
+function SummaryCard({ label, value, note }: { label: string; value: string; note: string }) {
   return (
     <div className="rounded-xl border border-border bg-card p-4 shadow-panel">
       <p className="font-mono text-[11px] uppercase tracking-wider text-syntax-keyword">{label}</p>
@@ -258,12 +265,20 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (t: OpenTa
       </div>
 
       <div className="mt-4 flex flex-wrap gap-1.5">
-        <span className={cn('rounded-full border px-2 py-0.5 font-mono text-[10px]', status.className)}>
+        <span
+          className={cn('rounded-full border px-2 py-0.5 font-mono text-[10px]', status.className)}
+        >
           {status.label}
         </span>
         <span className="rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
           {placementLabel(project.featured)}
         </span>
+        {project.forkOf && (
+          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <GitFork className="h-2.5 w-2.5" />
+            fork
+          </span>
+        )}
       </div>
 
       <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground line-clamp-2">
@@ -317,12 +332,23 @@ function ProjectRow({
         {project.tagline}
       </span>
       <div className="ml-auto flex shrink-0 items-center gap-1.5">
-        <span className={cn('hidden sm:inline rounded-full border px-2 py-0.5 font-mono text-[10px]', status.className)}>
+        <span
+          className={cn(
+            'hidden sm:inline rounded-full border px-2 py-0.5 font-mono text-[10px]',
+            status.className
+          )}
+        >
           {status.label}
         </span>
         <span className="hidden sm:inline rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
           {placementLabel(project.featured)}
         </span>
+        {project.forkOf && (
+          <span className="hidden items-center gap-1 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-flex">
+            <GitFork className="h-2.5 w-2.5" />
+            fork
+          </span>
+        )}
         {project.tech.slice(0, 2).map((t) => (
           <span
             key={t}
@@ -344,7 +370,7 @@ function statusText(status: ProjectLifecycle) {
 function HeroBanner({ project }: { project: Project }) {
   const bannerBg = project.bannerImage
     ? `url(${project.bannerImage})`
-    : categoryGradients[project.category] ?? categoryGradients.web;
+    : (categoryGradients[project.category] ?? categoryGradients.web);
   const status = lifecycleMeta(project.status);
 
   return (
@@ -379,6 +405,12 @@ function HeroBanner({ project }: { project: Project }) {
               <Tag className="h-3 w-3" />
               {CATEGORY_LABEL[project.category] ?? project.category}
             </span>
+            {project.forkOf && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
+                <GitFork className="h-3 w-3" />
+                fork
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
               <Calendar className="h-3 w-3" />
               {project.year}
@@ -393,9 +425,7 @@ function HeroBanner({ project }: { project: Project }) {
             </span>
           </div>
 
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/72">
-            {project.audience}
-          </p>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/72">{project.audience}</p>
         </div>
       </div>
     </div>
@@ -421,6 +451,14 @@ function CTARow({ project }: { project: Project }) {
           </a>
         </Button>
       )}
+      {project.forkOf && (
+        <Button asChild variant="outline" size="lg" className="gap-2">
+          <a href={project.forkOf.url} target="_blank" rel="noreferrer">
+            <GitFork className="h-4 w-4" />
+            Upstream
+          </a>
+        </Button>
+      )}
       <span className="font-mono text-[11px] text-muted-foreground">{project.statusNote}</span>
     </div>
   );
@@ -439,7 +477,9 @@ function ScreenshotCarousel({ project }: { project: Project }) {
   return (
     <div className="border-b border-border">
       <div className="mx-auto w-full max-w-6xl px-6 py-6 sm:px-10">
-        <CommentCaption>{shots ? 'screenshots / previews' : 'banner / workflow / proof'}</CommentCaption>
+        <CommentCaption>
+          {shots ? 'screenshots / previews' : 'banner / workflow / proof'}
+        </CommentCaption>
 
         {shots ? (
           <div
@@ -471,7 +511,7 @@ function ScreenshotCarousel({ project }: { project: Project }) {
                   style={{
                     background:
                       i === 0
-                        ? categoryGradients[project.category] ?? categoryGradients.web
+                        ? (categoryGradients[project.category] ?? categoryGradients.web)
                         : 'linear-gradient(135deg, oklch(0.2 0.03 260) 0%, oklch(0.15 0.02 260) 100%)',
                   }}
                 >
@@ -489,7 +529,9 @@ function ScreenshotCarousel({ project }: { project: Project }) {
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
                   <span className="font-mono text-[11px] text-muted-foreground">{shot.title}</span>
-                  <span className="font-mono text-[10px] text-muted-foreground">placeholder {shot.accent}</span>
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    placeholder {shot.accent}
+                  </span>
                 </div>
               </div>
             ))}
@@ -636,7 +678,30 @@ function DetailsCard({ project }: { project: Project }) {
             </span>
           </div>
         ))}
+        {project.forkOf && (
+          <div className="flex items-start justify-between gap-4 px-4 py-2.5">
+            <span className="font-mono text-[11px] text-muted-foreground">Upstream</span>
+            <a
+              href={project.forkOf.url}
+              target="_blank"
+              rel="noreferrer"
+              className="text-right font-mono text-[12px] leading-relaxed text-primary hover:underline"
+            >
+              {project.forkOf.name}
+            </a>
+          </div>
+        )}
       </div>
+      {project.contribution && (
+        <div className="border-t border-border px-4 py-3">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            contribution
+          </p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-foreground/85">
+            {project.contribution}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -661,7 +726,13 @@ function ProofCard({ project }: { project: Project }) {
   );
 }
 
-function MoreProjectsCard({ current, onOpen }: { current: Project; onOpen: (tab: OpenTab) => void }) {
+function MoreProjectsCard({
+  current,
+  onOpen,
+}: {
+  current: Project;
+  onOpen: (tab: OpenTab) => void;
+}) {
   const others = projects
     .filter((p) => p.slug !== current.slug)
     .sort((a, b) => {

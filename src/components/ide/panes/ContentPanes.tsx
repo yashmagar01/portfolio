@@ -2,13 +2,13 @@ import { useState, type ReactNode } from 'react';
 import { posts, type Post } from '@/data/blog';
 import { vlogs } from '@/data/vlogs';
 import { CommentCaption, EditorContainer, Item, KeywordLabel } from './editor-shell';
-import { Calendar, Clock, Play, FileText, Video, ExternalLink, Youtube } from 'lucide-react';
+import { Calendar, Clock, Play, FileText, Video, Youtube } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useTabs } from '@/lib/ide/tabs-context';
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString(undefined, {
+  return new Date(d).toLocaleDateString('en-IN', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -82,27 +82,19 @@ function renderInline(text: string) {
 }
 
 export function BlogIndexPane() {
+  const { open } = useTabs();
   return (
     <EditorContainer>
       <Item>
         <KeywordLabel># blog/</KeywordLabel>
       </Item>
-      <Item className="mt-3 flex flex-wrap items-end justify-between gap-3">
+      <Item className="mt-3">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Writing</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {posts.length} {posts.length === 1 ? 'post' : 'posts'} published
           </p>
         </div>
-        <a
-          href="/blog"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/5 px-3 py-1.5 font-mono text-[11px] text-primary transition-colors hover:bg-primary/10"
-        >
-          <ExternalLink className="h-3 w-3" />
-          Open blog
-        </a>
       </Item>
       <Item className="mt-2">
         <CommentCaption>essays, notes, and things I've figured out along the way.</CommentCaption>
@@ -129,10 +121,15 @@ export function BlogIndexPane() {
         <div className="mt-8 space-y-2">
           {posts.map((p) => (
             <Item key={p.slug}>
-              <a
-                href={`/blog/${p.slug}`}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                onClick={() =>
+                  open({
+                    id: `blog/${p.slug}`,
+                    label: p.file,
+                    path: `blog/${p.file}`,
+                    kind: 'file',
+                  })
+                }
                 className="group block w-full rounded-lg border border-transparent p-4 text-left transition-all hover:border-primary/30 hover:bg-hover"
               >
                 <div className="flex items-baseline justify-between gap-3">
@@ -156,12 +153,9 @@ export function BlogIndexPane() {
                       </span>
                     ))}
                   </div>
-                  <span className="ml-auto flex items-center gap-1 text-primary/60">
-                    <ExternalLink className="h-2.5 w-2.5" />
-                    read
-                  </span>
+                  <span className="ml-auto flex items-center gap-1 text-primary/60">read</span>
                 </div>
-              </a>
+              </button>
             </Item>
           ))}
         </div>
@@ -270,7 +264,7 @@ export function VlogsIndexPane() {
 
               <div className="mt-6 flex justify-center">
                 <a
-                  href={`mailto:${"yashajaymagar10@gmail.com"}?subject=Notify%20me%20when%20vlogs%20drop`}
+                  href={`mailto:${'yashajaymagar10@gmail.com'}?subject=Notify%20me%20when%20vlogs%20drop`}
                   className="inline-flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
                 >
                   <span>Notify me when they drop</span>

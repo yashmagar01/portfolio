@@ -1,20 +1,24 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
-  Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from '@tanstack/react-router';
 import { type ReactNode } from 'react';
 
 import appCss from '../styles.css?url';
+import { TabsProvider } from '@/lib/ide/tabs-context';
+import { Workspace } from '@/components/ide/Workspace';
+import { EditorContainer, Item, KeywordLabel } from '@/components/ide/panes/editor-shell';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Yash Ajay Magar',
+  alternateName: ['Yash Magar', 'yashmagar01'],
   givenName: 'Yash',
   familyName: 'Magar',
   jobTitle: 'AI Builder · Developer · Diploma Student',
@@ -27,6 +31,17 @@ const jsonLd = {
     addressLocality: 'Pune',
     addressCountry: 'IN',
   },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Government Polytechnic Awasari',
+  },
+  knowsAbout: [
+    'Web development',
+    'Artificial intelligence',
+    'React',
+    'TypeScript',
+    'Full-stack development',
+  ],
   sameAs: [
     'https://github.com/yashmagar01',
     'https://www.linkedin.com/in/yash-magar/',
@@ -34,29 +49,51 @@ const jsonLd = {
   ],
 };
 
+const notFoundLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/freelancing', label: 'Freelancing' },
+  { to: '/blog', label: 'Writing' },
+  { to: '/vlogs', label: 'Vlogs' },
+  { to: '/contact', label: 'Contact' },
+] as const;
+
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <EditorContainer>
+      <Item>
+        <KeywordLabel># 404</KeywordLabel>
+      </Item>
+      <Item className="mt-3">
+        <h1 className="text-3xl font-semibold tracking-tight">Cannot resolve file</h1>
+      </Item>
+      <Item className="mt-2">
+        <p className="font-mono text-sm text-muted-foreground">
+          This URL isn't in the workspace. Open one of these files instead:
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+      </Item>
+      <Item className="mt-6">
+        <nav aria-label="Workspace files" className="grid gap-1">
+          {notFoundLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="group flex items-center justify-between rounded-md border border-border px-3 py-2 transition-colors hover:border-primary/40 hover:bg-hover"
+            >
+              <span className="text-sm">{link.label}</span>
+              <span aria-hidden className="font-mono text-[11px] text-muted-foreground">
+                {link.to}
+              </span>
+            </Link>
+          ))}
+        </nav>
+      </Item>
+    </EditorContainer>
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -123,8 +160,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           'Portfolio of Yash Ajay Magar — AI enthusiast, full-stack developer, and diploma student building AI-driven web products, developer tools, and open-source projects from Pune, India.',
       },
-      { property: 'og:image', content: '/og-image.svg' },
+      { property: 'og:image', content: 'https://magar.xyz/og-image.svg' },
+      { property: 'og:image:alt', content: 'Yash Ajay Magar — portfolio' },
       { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:site', content: '@yashmag50534849' },
       {
         name: 'twitter:title',
         content: 'Yash Ajay Magar — AI Builder · Developer · Diploma Student',
@@ -134,7 +173,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           'Portfolio of Yash Ajay Magar — AI enthusiast, full-stack developer, and diploma student building AI-driven web products, developer tools, and open-source projects from Pune, India.',
       },
-      { name: 'twitter:image', content: '/og-image.svg' },
+      { name: 'twitter:image', content: 'https://magar.xyz/og-image.svg' },
       { name: 'twitter:creator', content: '@yashmag50534849' },
     ],
     links: [
@@ -179,8 +218,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <TabsProvider>
+        <Workspace />
+      </TabsProvider>
     </QueryClientProvider>
   );
 }

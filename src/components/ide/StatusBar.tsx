@@ -28,7 +28,7 @@ export function StatusBar() {
       className="flex h-6 shrink-0 items-center gap-3 bg-statusbar px-2 text-[11px] font-mono text-statusbar-fg select-none"
       aria-label="Status bar"
     >
-      <span className="flex items-center gap-1">
+      <span className="hidden items-center gap-1 sm:flex">
         <GitBranch className="h-3 w-3" />
         {profile.branch}
       </span>
@@ -50,7 +50,9 @@ export function StatusBar() {
         </button>
         <span className="hidden md:inline text-white/70">UTF-8</span>
         <span className="hidden md:inline text-white/70">TypeScript React</span>
-        <span suppressHydrationWarning>{time?.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+        <span suppressHydrationWarning>
+          {time?.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+        </span>
         <div className="flex items-center gap-2 pl-2 border-l border-white/20">
           <SocialIcon href={`mailto:${profile.email}`} Icon={Mail} />
           <SocialIcon href={profile.github} Icon={Github} />

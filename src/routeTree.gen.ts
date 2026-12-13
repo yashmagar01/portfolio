@@ -10,12 +10,52 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FreelancingRouteImport } from './routes/freelancing'
+import { Route as AboutIndexRouteImport } from './routes/about/index'
+import { Route as AboutEducationRouteImport } from './routes/about/education'
+import { Route as AboutResumeRouteImport } from './routes/about/resume'
+import { Route as AboutSkillsRouteImport } from './routes/about/skills'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
+import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as VlogsIndexRouteImport } from './routes/vlogs/index'
+import { Route as VlogsSlugRouteImport } from './routes/vlogs/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreelancingRoute = FreelancingRouteImport.update({
+  id: '/freelancing',
+  path: '/freelancing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/about/',
+  path: '/about/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutEducationRoute = AboutEducationRouteImport.update({
+  id: '/about/education',
+  path: '/about/education',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutResumeRoute = AboutResumeRouteImport.update({
+  id: '/about/resume',
+  path: '/about/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutSkillsRoute = AboutSkillsRouteImport.update({
+  id: '/about/skills',
+  path: '/about/skills',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -28,35 +68,135 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VlogsIndexRoute = VlogsIndexRouteImport.update({
+  id: '/vlogs/',
+  path: '/vlogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VlogsSlugRoute = VlogsSlugRouteImport.update({
+  id: '/vlogs/$slug',
+  path: '/vlogs/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/freelancing': typeof FreelancingRoute
+  '/about/education': typeof AboutEducationRoute
+  '/about/resume': typeof AboutResumeRoute
+  '/about/skills': typeof AboutSkillsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/vlogs/$slug': typeof VlogsSlugRoute
+  '/about/': typeof AboutIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/vlogs/': typeof VlogsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/freelancing': typeof FreelancingRoute
+  '/about/education': typeof AboutEducationRoute
+  '/about/resume': typeof AboutResumeRoute
+  '/about/skills': typeof AboutSkillsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/vlogs/$slug': typeof VlogsSlugRoute
+  '/about': typeof AboutIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/projects': typeof ProjectsIndexRoute
+  '/vlogs': typeof VlogsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/freelancing': typeof FreelancingRoute
+  '/about/education': typeof AboutEducationRoute
+  '/about/resume': typeof AboutResumeRoute
+  '/about/skills': typeof AboutSkillsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/vlogs/$slug': typeof VlogsSlugRoute
+  '/about/': typeof AboutIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/vlogs/': typeof VlogsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/blog/$slug' | '/blog/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/freelancing'
+    | '/about/education'
+    | '/about/resume'
+    | '/about/skills'
+    | '/blog/$slug'
+    | '/projects/$slug'
+    | '/vlogs/$slug'
+    | '/about/'
+    | '/blog/'
+    | '/projects/'
+    | '/vlogs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blog/$slug' | '/blog'
-  id: '__root__' | '/' | '/blog/$slug' | '/blog/'
+  to:
+    | '/'
+    | '/contact'
+    | '/freelancing'
+    | '/about/education'
+    | '/about/resume'
+    | '/about/skills'
+    | '/blog/$slug'
+    | '/projects/$slug'
+    | '/vlogs/$slug'
+    | '/about'
+    | '/blog'
+    | '/projects'
+    | '/vlogs'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/freelancing'
+    | '/about/education'
+    | '/about/resume'
+    | '/about/skills'
+    | '/blog/$slug'
+    | '/projects/$slug'
+    | '/vlogs/$slug'
+    | '/about/'
+    | '/blog/'
+    | '/projects/'
+    | '/vlogs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  FreelancingRoute: typeof FreelancingRoute
+  AboutEducationRoute: typeof AboutEducationRoute
+  AboutResumeRoute: typeof AboutResumeRoute
+  AboutSkillsRoute: typeof AboutSkillsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
+  VlogsSlugRoute: typeof VlogsSlugRoute
+  AboutIndexRoute: typeof AboutIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
+  VlogsIndexRoute: typeof VlogsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -66,6 +206,48 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freelancing': {
+      id: '/freelancing'
+      path: '/freelancing'
+      fullPath: '/freelancing'
+      preLoaderRoute: typeof FreelancingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/': {
+      id: '/about/'
+      path: '/about'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/education': {
+      id: '/about/education'
+      path: '/about/education'
+      fullPath: '/about/education'
+      preLoaderRoute: typeof AboutEducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/resume': {
+      id: '/about/resume'
+      path: '/about/resume'
+      fullPath: '/about/resume'
+      preLoaderRoute: typeof AboutResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/skills': {
+      id: '/about/skills'
+      path: '/about/skills'
+      fullPath: '/about/skills'
+      preLoaderRoute: typeof AboutSkillsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -82,13 +264,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vlogs/': {
+      id: '/vlogs/'
+      path: '/vlogs'
+      fullPath: '/vlogs/'
+      preLoaderRoute: typeof VlogsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vlogs/$slug': {
+      id: '/vlogs/$slug'
+      path: '/vlogs/$slug'
+      fullPath: '/vlogs/$slug'
+      preLoaderRoute: typeof VlogsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  FreelancingRoute: FreelancingRoute,
+  AboutEducationRoute: AboutEducationRoute,
+  AboutResumeRoute: AboutResumeRoute,
+  AboutSkillsRoute: AboutSkillsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
+  VlogsSlugRoute: VlogsSlugRoute,
+  AboutIndexRoute: AboutIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
+  VlogsIndexRoute: VlogsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

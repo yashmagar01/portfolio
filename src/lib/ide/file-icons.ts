@@ -12,7 +12,11 @@ import {
 
 export function iconForFile(name: string): { Icon: LucideIcon; color: string } {
   const lower = name.toLowerCase();
-  if (lower.endsWith('.tsx') || lower.endsWith('.ts'))
+  if (
+    ['.ts', '.tsx', '.js', '.jsx', '.html', '.kt', '.java', '.cpp', '.rs'].some((ext) =>
+      lower.endsWith(ext)
+    )
+  )
     return { Icon: FileCode2, color: 'text-syntax-fn' };
   if (lower.endsWith('.py')) return { Icon: FileCode2, color: 'text-syntax-number' };
   if (lower.endsWith('.md') || lower.endsWith('.mdx'))

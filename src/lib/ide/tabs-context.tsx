@@ -7,6 +7,8 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { fileIdForPath, HOME_FILE_ID, pathForFileId, tabForFileId } from './workspace-routes';
 
 export type FileId = string; // e.g. "about/README.md"
 
@@ -45,16 +47,13 @@ export type SidebarView = 'explorer' | 'search' | 'projects' | 'blog' | 'contact
 
 const TabsContext = createContext<TabsContextValue | null>(null);
 
-const DEFAULT_TAB: OpenTab = {
-  id: 'about/README.md',
-  label: 'README.md',
-  path: 'about/README.md',
-  kind: 'file',
-};
-
 export function TabsProvider({ children }: { children: ReactNode }) {
-  const [tabs, setTabs] = useState<OpenTab[]>([DEFAULT_TAB]);
-  const [activeId, setActiveId] = useState<FileId | null>(DEFAULT_TAB.id);
+  const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const initialId = fileIdForPath(pathname);
+
+  const [tabs, setTabs] = useState<OpenTab[]>(() => [tabForFileId(initialId)]);
+  const [activeId, setActiveId] = useState<FileId | null>(initialId);
   const [sidebarView, setSidebarView] = useState<SidebarView>('explorer');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -62,28 +61,64 @@ export function TabsProvider({ children }: { children: ReactNode }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [cursor, setCursor] = useState({ line: 1, col: 1 });
 
-  const open = useCallback((tab: OpenTab) => {
-    setTabs((prev) => (prev.find((t) => t.id === tab.id) ? prev : [...prev, tab]));
-    setActiveId(tab.id);
-    setMobileNavOpen(false);
-  }, []);
+  const go = useCallback(
+    (id: FileId) => {
+      const target = pathForFileId(id);
+      if (target !== pathname) {
+        navigate({ to: target } as unknown as Parameters<typeof navigate>[0]);
+      }
+    },
+    [navigate, pathname]
+  );
 
-  const close = useCallback((id: FileId) => {
-    setTabs((prev) => {
-      const idx = prev.findIndex((t) => t.id === id);
-      if (idx === -1) return prev;
-      const next = prev.filter((t) => t.id !== id);
-      setActiveId((current) => {
-        if (current !== id) return current;
-        if (next.length === 0) return null;
-        const newIdx = Math.max(0, idx - 1);
-        return next[newIdx]?.id ?? null;
-      });
-      return next;
-    });
-  }, []);
+  // URL is the source of truth: ensure the matching file is open and active.
+  useEffect(() => {
+    const id = fileIdForPath(pathname);
+    setTabs((prev) => (prev.some((t) => t.id === id) ? prev : [...prev, tabForFileId(id)]));
+    setActiveId(id);
+  }, [pathname]);
 
-  const activate = useCallback((id: FileId) => setActiveId(id), []);
+  const open = useCallback(
+    (tab: OpenTab) => {
+      // Index files share a basename; use the route map's path-qualified label.
+      const resolved = tabForFileId(tab.id);
+      const nextTab = { ...tab, label: resolved.label, path: resolved.path };
+      setTabs((prev) => (prev.some((t) => t.id === tab.id) ? prev : [...prev, nextTab]));
+      setActiveId(tab.id);
+      setMobileNavOpen(false);
+      go(tab.id);
+    },
+    [go]
+  );
+
+  const activate = useCallback(
+    (id: FileId) => {
+      setTabs((prev) => (prev.some((t) => t.id === id) ? prev : [...prev, tabForFileId(id)]));
+      setActiveId(id);
+      setMobileNavOpen(false);
+      go(id);
+    },
+    [go]
+  );
+
+  const close = useCallback(
+    (id: FileId) => {
+      const idx = tabs.findIndex((t) => t.id === id);
+      if (idx === -1) return;
+      const next = tabs.filter((t) => t.id !== id);
+      setTabs(next);
+      if (activeId !== id) return;
+      const nextTab = next[Math.max(0, idx - 1)] ?? next[0];
+      if (nextTab) {
+        setActiveId(nextTab.id);
+        go(nextTab.id);
+      } else {
+        setActiveId(null);
+        go(HOME_FILE_ID);
+      }
+    },
+    [tabs, activeId, go]
+  );
 
   // Global shortcuts
   useEffect(() => {
