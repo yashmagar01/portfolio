@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { profile } from '@/data/portfolio';
 import { CommentCaption, EditorContainer, Item, KeywordLabel } from './editor-shell';
+import { PersonalHero } from './PersonalHero';
 import { Button } from '@/components/ui/button';
 import {
   ArrowUpRight,
@@ -104,112 +105,114 @@ const siteLinks = [
 
 export function ReadmePane() {
   return (
-    <EditorContainer>
-      <Item>
-        <KeywordLabel># README.md</KeywordLabel>
-      </Item>
-
-      <div
-        className={`mt-4 grid gap-8 ${
-          profile.portrait ? 'sm:grid-cols-[minmax(0,1fr)_150px] sm:items-start' : ''
-        }`}
-      >
-        <div>
-          <Item>
-            <TypedHeadline text={`Hi, I'm ${profile.name}.`} />
-          </Item>
-          <Item className="mt-4">
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              {profile.role}. Based in {profile.location} —{' '}
-              <span className="text-foreground">{profile.tagline}</span>.
-            </p>
-          </Item>
-        </div>
-
-        {profile.portrait && (
-          <Item className="sm:pt-1">
-            <img
-              src={profile.portrait}
-              alt={`Portrait of ${profile.name}`}
-              className="aspect-[4/5] w-full max-w-[150px] rounded-lg border border-border object-cover"
-            />
-          </Item>
-        )}
+    <>
+      <div className="w-full">
+        <PersonalHero />
       </div>
 
-      <Item className="mt-8">
-        <CommentCaption>the short version</CommentCaption>
-      </Item>
-      <Item>
-        <div className="prose-editor mt-2">
-          {profile.bio.split('\n\n').map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </div>
-      </Item>
-
-      <Item className="mt-12">
-        <div className="flex items-baseline gap-3">
-          <h2 className="text-xl font-semibold tracking-tight">Start here</h2>
-          <span className="h-px flex-1 bg-border" />
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-            6 pages
-          </span>
-        </div>
-      </Item>
-      <Item className="mt-4">
-        <nav aria-label="Portfolio pages" className="grid gap-2 sm:grid-cols-2">
-          {siteLinks.map(({ to, label, description, Icon }) => (
-            <Link
-              key={to}
-              to={to}
-              className="group flex items-start gap-3 rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-primary/40 hover:bg-hover"
-            >
-              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
-                <Icon className="h-4 w-4" strokeWidth={1.6} />
-              </span>
-              <span className="min-w-0">
-                <span className="flex items-center gap-1 text-sm font-medium">
-                  {label}
-                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
-                </span>
-                <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
-                  {description}
-                </span>
-              </span>
-            </Link>
-          ))}
-        </nav>
-      </Item>
-
-      <Item className="mt-10 flex flex-wrap gap-3">
-        <Button variant="ghost" asChild>
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            <Github className="h-4 w-4" />
-            @yashmagar01 on GitHub
-          </a>
-        </Button>
-      </Item>
-
-      <Item className="mt-14 rounded-xl border border-border bg-muted/40 p-5">
-        <div className="flex items-start gap-3">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
-            <Sparkles className="h-4 w-4" />
-          </div>
+      <EditorContainer>
+        <div
+          className={`grid gap-8 ${
+            profile.portrait ? 'sm:grid-cols-[minmax(0,1fr)_150px] sm:items-start' : ''
+          }`}
+        >
           <div>
-            <p className="font-mono text-[12px] text-syntax-comment">
-              // press{' '}
-              <kbd className="rounded border border-border bg-background px-1.5 py-0.5">⌘K</kbd> (or
-              Ctrl+K) to open the command palette
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Everything on this site — projects, posts, sections — is one keystroke away. Try{' '}
-              <span className="font-mono text-syntax-string">"anicafe"</span> or{' '}
-              <span className="font-mono text-syntax-string">"blog"</span>.
-            </p>
+            <Item>
+              <TypedHeadline text={`Hi, I'm ${profile.name}.`} />
+            </Item>
+            <Item className="mt-4">
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
+                {profile.role}. Based in {profile.location} —{' '}
+                <span className="text-foreground">{profile.tagline}</span>.
+              </p>
+            </Item>
           </div>
+
+          {profile.portrait && (
+            <Item className="sm:pt-1">
+              <img
+                src={profile.portrait}
+                alt={`Portrait of ${profile.name}`}
+                className="aspect-[4/5] w-full max-w-[150px] rounded-lg border border-border object-cover"
+              />
+            </Item>
+          )}
         </div>
-      </Item>
-    </EditorContainer>
+
+        <Item className="mt-8">
+          <CommentCaption>the short version</CommentCaption>
+        </Item>
+        <Item>
+          <div className="prose-editor mt-2">
+            {profile.bio.split('\n\n').map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
+        </Item>
+
+        <Item className="mt-12">
+          <div className="flex items-baseline gap-3">
+            <h2 className="text-xl font-semibold tracking-tight">Start here</h2>
+            <span className="h-px flex-1 bg-border" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              6 pages
+            </span>
+          </div>
+        </Item>
+        <Item className="mt-4">
+          <nav aria-label="Portfolio pages" className="grid gap-2 sm:grid-cols-2">
+            {siteLinks.map(({ to, label, description, Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                className="group flex items-start gap-3 rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-primary/40 hover:bg-hover"
+              >
+                <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
+                  <Icon className="h-4 w-4" strokeWidth={1.6} />
+                </span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-1 text-sm font-medium">
+                    {label}
+                    <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                  </span>
+                  <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
+                    {description}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </nav>
+        </Item>
+
+        <Item className="mt-10 flex flex-wrap gap-3">
+          <Button variant="ghost" asChild>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              <Github className="h-4 w-4" />
+              @yashmagar01 on GitHub
+            </a>
+          </Button>
+        </Item>
+
+        <Item className="mt-14 rounded-xl border border-border bg-muted/40 p-5">
+          <div className="flex items-start gap-3">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="font-mono text-[12px] text-syntax-comment">
+                // press{' '}
+                <kbd className="rounded border border-border bg-background px-1.5 py-0.5">⌘K</kbd>{' '}
+                (or Ctrl+K) to open the command palette
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Everything on this site — projects, posts, sections — is one keystroke away. Try{' '}
+                <span className="font-mono text-syntax-string">"anicafe"</span> or{' '}
+                <span className="font-mono text-syntax-string">"blog"</span>.
+              </p>
+            </div>
+          </div>
+        </Item>
+      </EditorContainer>
+    </>
   );
 }

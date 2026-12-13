@@ -817,6 +817,7 @@ export const projects: Project[] = [
     slug: 'portfolio',
     file: 'portfolio.tsx',
     title: 'Portfolio',
+    screenshots: ['/images/projects/portfolio.png'],
     tagline: 'The VS Code-style workspace you are reading right now.',
     description:
       'A portfolio built as an editor, not a landing page: explorer sidebar, tabs, command palette, status bar, and content pages that behave like files. It is also the content system that renders every project page in this list.',
@@ -1386,6 +1387,7 @@ export const projects: Project[] = [
     slug: 'irys-stateful-swarms',
     file: 'irys-stateful-swarms.py',
     title: 'IRYS Stateful Swarms',
+    screenshots: ['/images/projects/irys-stateful-swarms.png'],
     tagline:
       'Fork of a swarm-based document-analysis system; six upstream proposals, all closed unmerged.',
     description:
@@ -1605,6 +1607,7 @@ export const projects: Project[] = [
     slug: 'telegram-drive',
     file: 'telegram-drive.ts',
     title: 'Telegram Drive',
+    screenshots: ['/images/projects/telegram-drive.png'],
     tagline: 'Fork of a Tauri desktop app that turns Telegram into unlimited cloud storage.',
     description:
       'Telegram Drive treats your Telegram account as cloud storage: a Tauri + Rust desktop app with a React frontend, file grid, upload and download flows, and PDF streaming. The fork adds connection hardening around the Telegram API.',

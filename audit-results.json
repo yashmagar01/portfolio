@@ -1,0 +1,363 @@
+{
+  "mobileHome": {
+    "path": "/",
+    "activeTabs": ["README.md"],
+    "h1": "Hi, I'm Yash Ajay Magar.",
+    "overflow": 0,
+    "shell": false,
+    "statusPath": "12:17 PM",
+    "statusCursor": null,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "mobileBar": true,
+    "activity": false
+  },
+  "mobileLayout": {
+    "innerWidth": 390,
+    "docScrollWidth": 390,
+    "containerScrollWidth": 390,
+    "containerClientWidth": 390,
+    "h1": {
+      "x": 24,
+      "right": 366,
+      "w": 342
+    },
+    "para": {
+      "x": 24,
+      "right": 366,
+      "w": 342
+    },
+    "h1Text": "Hi, I'm Yash Ajay Magar.",
+    "status": {
+      "x": 0,
+      "y": 820,
+      "width": 390,
+      "height": 24,
+      "top": 820,
+      "right": 390,
+      "bottom": 844,
+      "left": 0
+    }
+  },
+  "mobileDrawer": {
+    "open": true,
+    "closed": true
+  },
+  "mobileProjects": {
+    "path": "/projects",
+    "activeTabs": ["README.md"],
+    "h1": "Projects",
+    "overflow": 0,
+    "shell": false,
+    "statusPath": "12:18 PM",
+    "statusCursor": null,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "mobileBar": true,
+    "activity": false
+  },
+  "desktopHome": {
+    "path": "/",
+    "activeTabs": ["README.md"],
+    "h1": "Hi, I'm Yash Ajay Magar.",
+    "overflow": 0,
+    "shell": true,
+    "statusPath": "README.md",
+    "statusCursor": "Ln 1, Col 1",
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "mobileBar": false,
+    "activity": true
+  },
+  "desktopGeometry": {
+    "activity": {
+      "x": 0,
+      "y": 36,
+      "w": 48,
+      "h": 840
+    },
+    "sidebar": {
+      "x": 48,
+      "y": 36,
+      "w": 280,
+      "h": 840
+    },
+    "tabsBar": {
+      "x": 328,
+      "y": 36,
+      "w": 1112,
+      "h": 36
+    },
+    "status": {
+      "x": 0,
+      "y": 876,
+      "w": 1440,
+      "h": 24
+    },
+    "titlebar": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 36
+    },
+    "editorScroll": {
+      "sw": 1112,
+      "cw": 1112
+    }
+  },
+  "fonts": {
+    "inter": true,
+    "mono": true
+  },
+  "history": {
+    "link": {
+      "path": "/about",
+      "activeTabs": ["README.md", "README.md"],
+      "h1": "I'm Yash. I build software, then write about what it taught me.",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "about/README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "back": {
+      "path": "/",
+      "activeTabs": ["README.md", "README.md"],
+      "h1": "Hi, I'm Yash Ajay Magar.",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "forward": {
+      "path": "/about",
+      "activeTabs": ["README.md", "README.md"],
+      "h1": "I'm Yash. I build software, then write about what it taught me.",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "about/README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    }
+  },
+  "explorer": {
+    "navigated": true,
+    "path": "/about/education",
+    "activeTabs": ["README.md", "education.md"],
+    "h1": "Education",
+    "overflow": 0,
+    "shell": true,
+    "statusPath": "about/education.md",
+    "statusCursor": "Ln 1, Col 1",
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "mobileBar": false,
+    "activity": true
+  },
+  "tabsAfterNav": {
+    "path": "/about/education",
+    "activeTabs": ["README.md", "education.md"],
+    "h1": "Education",
+    "overflow": 0,
+    "shell": true,
+    "statusPath": "about/education.md",
+    "statusCursor": "Ln 1, Col 1",
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "mobileBar": false,
+    "activity": true
+  },
+  "tabSwitch": {
+    "clicked": true
+  },
+  "tabSwitchAfter": {
+    "path": "/about/education",
+    "activeTabs": ["README.md", "education.md"],
+    "h1": "Education",
+    "overflow": 0,
+    "shell": true,
+    "statusPath": "about/education.md",
+    "statusCursor": "Ln 1, Col 1",
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "mobileBar": false,
+    "activity": true
+  },
+  "tabClose": {
+    "clicked": true
+  },
+  "tabCloseAfter": {
+    "path": "/",
+    "activeTabs": ["README.md"],
+    "h1": "Hi, I'm Yash Ajay Magar.",
+    "overflow": 0,
+    "shell": true,
+    "statusPath": "README.md",
+    "statusCursor": "Ln 1, Col 1",
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "mobileBar": false,
+    "activity": true
+  },
+  "palette": {
+    "open": true,
+    "hasInput": true,
+    "text": "Command palette\nQuick jump\nAbout / README\nSkills\nContact\nProjects\nthe-future-you.tsx\n— The Future You\ngetreel.tsx\n— GetReel\nanicafe.tsx\n— AniCafe\nshalini-travel",
+    "results": "Command palette\nProjects\nanicafe.tsx\n— AniCafe\nirys-stateful-swarms.py\n— IRYS Stateful Swarms\nannapurnanand.tsx\n— Annapurnanand\ncode-bhau.tsx\n— Code Bhau\ntemplix.tsx\n— Templix\npersona.tsx\n— Persona\nshalini-travels.tsx\n— Shalini Tours & Travels\nquantihub.tsx\n— QuantiHub\nprerna-van.tsx\n— Prerna Van\nge",
+    "closed": false
+  },
+  "sidebarToggle": {
+    "hidden": true,
+    "shownAgain": true
+  },
+  "terminal": {
+    "inputs": 2,
+    "open": true
+  },
+  "routes": {
+    "/projects": {
+      "path": "/projects",
+      "activeTabs": ["README.md"],
+      "h1": "Projects",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "projects/README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/blog": {
+      "path": "/blog",
+      "activeTabs": ["README.md"],
+      "h1": "Writing",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "blog/README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/about": {
+      "path": "/about",
+      "activeTabs": ["README.md"],
+      "h1": "I'm Yash. I build software, then write about what it taught me.",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "about/README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/freelancing": {
+      "path": "/freelancing",
+      "activeTabs": ["README.md"],
+      "h1": "Small teams, real constraints, working software.",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "freelancing/README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/contact": {
+      "path": "/contact",
+      "activeTabs": ["contact.json"],
+      "h1": "Get in touch",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "contact.json",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/vlogs": {
+      "path": "/vlogs",
+      "activeTabs": ["README.md"],
+      "h1": "Vlogs",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "vlogs/README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/projects/anicafe": {
+      "path": "/projects/anicafe",
+      "activeTabs": ["anicafe.tsx"],
+      "h1": "AniCafe",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "projects/anicafe.tsx",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/blog/america-vs-china-ai": {
+      "path": "/blog/america-vs-china-ai",
+      "activeTabs": ["america-vs-china-ai.md"],
+      "h1": "The Quiet Race: How Chinese AI Models Are Catching Up",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "blog/america-vs-china-ai.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/about/skills": {
+      "path": "/about/skills",
+      "activeTabs": ["skills.json"],
+      "h1": "Extensions installed",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "about/skills.json",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/about/education": {
+      "path": "/about/education",
+      "activeTabs": ["education.md"],
+      "h1": "Education",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "about/education.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/about/resume": {
+      "path": "/about/resume",
+      "activeTabs": ["resume.md"],
+      "h1": "Resume",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "about/resume.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    },
+    "/nope": {
+      "path": "/nope",
+      "activeTabs": ["README.md"],
+      "h1": "Cannot resolve file",
+      "overflow": 0,
+      "shell": true,
+      "statusPath": "README.md",
+      "statusCursor": "Ln 1, Col 1",
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "mobileBar": false,
+      "activity": true
+    }
+  }
+}

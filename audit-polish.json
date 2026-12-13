@@ -1,0 +1,173 @@
+{
+  "home": {
+    "path": "/",
+    "tabs": ["README.md"],
+    "statusPath": "README.md",
+    "h1": "Hi, I'm Yash Ajay Magar.",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "portraitCount": 0,
+    "startHereCards": 6,
+    "ctaGroupLinks": 1
+  },
+  "projectsFromExplorer": {
+    "path": "/projects",
+    "tabs": ["README.md", "projects/README.md"],
+    "statusPath": "projects/README.md",
+    "h1": "Projects",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "aboutFromLink": {
+    "path": "/about",
+    "tabs": ["README.md", "about/README.md"],
+    "statusPath": "about/README.md",
+    "h1": "I'm Yash. I build software, then write about what it taught me.",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "back": {
+    "path": "/",
+    "tabs": ["README.md", "about/README.md"],
+    "statusPath": "README.md",
+    "h1": "Hi, I'm Yash Ajay Magar.",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "forward": {
+    "path": "/about",
+    "tabs": ["README.md", "about/README.md"],
+    "statusPath": "about/README.md",
+    "h1": "I'm Yash. I build software, then write about what it taught me.",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "blog": {
+    "path": "/blog",
+    "tabs": ["blog/README.md"],
+    "statusPath": "blog/README.md",
+    "h1": "Writing",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "freelancing": {
+    "path": "/blog",
+    "tabs": ["README.md", "blog/README.md"],
+    "statusPath": "blog/README.md",
+    "h1": "Writing",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "vlogs": {
+    "path": "/",
+    "tabs": ["README.md"],
+    "statusPath": "README.md",
+    "h1": "Hi, I'm Yash Ajay Magar.",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "tabsAccumulated": {
+    "path": "/about/education",
+    "tabs": ["README.md", "education.md"],
+    "statusPath": "about/education.md",
+    "h1": "Education",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "afterSwitchHome": {
+    "path": "/about/education",
+    "tabs": ["README.md", "education.md"],
+    "statusPath": "about/education.md",
+    "h1": "Education",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "afterClose": {
+    "path": "/about/education",
+    "tabs": ["README.md", "education.md"],
+    "statusPath": "about/education.md",
+    "h1": "Education",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+  },
+  "paletteOpen": true,
+  "paletteClosed": true,
+  "routes": {
+    "/projects/anicafe": {
+      "path": "/projects/anicafe",
+      "tabs": ["anicafe.tsx"],
+      "statusPath": "projects/anicafe.tsx",
+      "h1": "AniCafe",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    "/blog/america-vs-china-ai": {
+      "path": "/blog/america-vs-china-ai",
+      "tabs": ["america-vs-china-ai.md"],
+      "statusPath": "blog/america-vs-china-ai.md",
+      "h1": "The Quiet Race: How Chinese AI Models Are Catching Up",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    "/about": {
+      "path": "/about",
+      "tabs": ["about/README.md"],
+      "statusPath": "about/README.md",
+      "h1": "I'm Yash. I build software, then write about what it taught me.",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    "/about/skills": {
+      "path": "/about/skills",
+      "tabs": ["skills.json"],
+      "statusPath": "about/skills.json",
+      "h1": "Extensions installed",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    "/freelancing": {
+      "path": "/freelancing",
+      "tabs": ["freelancing/README.md"],
+      "statusPath": "freelancing/README.md",
+      "h1": "Small teams, real constraints, working software.",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    "/contact": {
+      "path": "/contact",
+      "tabs": ["contact.json"],
+      "statusPath": "contact.json",
+      "h1": "Get in touch",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    "/nope": {
+      "path": "/nope",
+      "tabs": ["README.md"],
+      "statusPath": "README.md",
+      "h1": "Cannot resolve file",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    }
+  },
+  "mobile": {
+    "path": "/",
+    "tabs": ["README.md"],
+    "statusPath": "01:17 PM",
+    "h1": "Hi, I'm Yash Ajay Magar.",
+    "overflow": 0,
+    "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "fab": false,
+    "caretVisible": false,
+    "portraitCount": 0,
+    "searchOpensPalette": true,
+    "projects": {
+      "path": "/projects",
+      "tabs": ["projects/README.md"],
+      "statusPath": "01:17 PM",
+      "h1": "Projects",
+      "overflow": 0,
+      "bodyFont": "Inter, ui-sans-serif, system-ui, sans-serif"
+    }
+  }
+}

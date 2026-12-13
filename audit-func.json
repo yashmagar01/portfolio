@@ -1,0 +1,57 @@
+{
+  "afterTwoOpens": {
+    "path": "/blog/america-vs-china-ai",
+    "tabs": ["README.md", "education.md", "america-vs-china-ai.md"]
+  },
+  "tabsVisual": [
+    {
+      "name": "README.md",
+      "active": false
+    },
+    {
+      "name": "education.md",
+      "active": false
+    },
+    {
+      "name": "america-vs-china-ai.md",
+      "active": true
+    }
+  ],
+  "afterTabSwitch": {
+    "path": "/about/education",
+    "active": [
+      {
+        "name": "README.md",
+        "active": false
+      },
+      {
+        "name": "education.md",
+        "active": true
+      },
+      {
+        "name": "america-vs-china-ai.md",
+        "active": false
+      }
+    ]
+  },
+  "paletteOpened": true,
+  "paletteInputFocused": true,
+  "paletteClosedByEscape": true,
+  "paletteSelect": {
+    "path": "/projects/anicafe",
+    "tabs": ["README.md", "anicafe.tsx"]
+  },
+  "directBlogReload": {
+    "path": "/blog",
+    "tabs": ["README.md"],
+    "status": [
+      "main/shipping-in-public",
+      "blog/README.md",
+      "Ln 1, Col 1",
+      "terminal",
+      "UTF-8",
+      "TypeScript React",
+      "12:21 PM"
+    ]
+  }
+}
