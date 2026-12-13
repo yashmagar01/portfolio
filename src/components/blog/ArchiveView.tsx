@@ -28,8 +28,7 @@ export function ArchiveView({ posts }: ArchiveViewProps) {
           <div className="space-y-3">
             {Object.entries(grouped[year])
               .sort(
-                ([a], [b]) =>
-                  new Date(`2000 ${b}`).getMonth() - new Date(`2000 ${a}`).getMonth(),
+                ([a], [b]) => new Date(`2000 ${b}`).getMonth() - new Date(`2000 ${a}`).getMonth()
               )
               .map(([month, monthPosts]) => (
                 <div key={month}>

@@ -1,16 +1,14 @@
 import { useState, useEffect } from 'react';
 import type { Post } from '@/data/blog';
-import {
-  Calendar,
-  Clock,
-  RefreshCw,
-  FileText,
-} from 'lucide-react';
+import { Calendar, Clock, RefreshCw, FileText } from 'lucide-react';
 
 const difficultyColors: Record<string, string> = {
-  beginner: 'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800',
-  intermediate: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
-  advanced: 'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800',
+  beginner:
+    'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800',
+  intermediate:
+    'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+  advanced:
+    'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800',
 };
 
 function RelativeTime({ date }: { date: string }) {
@@ -27,7 +25,7 @@ function RelativeTime({ date }: { date: string }) {
         new Date(date).toLocaleDateString('en-IN', {
           month: 'short',
           day: 'numeric',
-        }),
+        })
       );
   }, [date]);
 

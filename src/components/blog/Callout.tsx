@@ -8,7 +8,10 @@ interface CalloutProps {
   children: ReactNode;
 }
 
-const config: Record<CalloutType, { icon: typeof Info; bg: string; border: string; iconColor: string }> = {
+const config: Record<
+  CalloutType,
+  { icon: typeof Info; bg: string; border: string; iconColor: string }
+> = {
   info: {
     icon: Info,
     bg: 'bg-blue-50 dark:bg-blue-950',

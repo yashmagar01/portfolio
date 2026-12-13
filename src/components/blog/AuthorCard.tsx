@@ -53,10 +53,7 @@ export function AuthorCard({ compact }: AuthorCardProps) {
         >
           <Linkedin className="h-4 w-4" />
         </a>
-        <a
-          href="/"
-          className="ml-auto font-mono text-[11px] text-primary hover:underline"
-        >
+        <a href="/" className="ml-auto font-mono text-[11px] text-primary hover:underline">
           Portfolio →
         </a>
       </div>

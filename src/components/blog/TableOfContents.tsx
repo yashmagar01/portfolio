@@ -78,7 +78,7 @@ export function TableOfContents({ body }: TableOfContentsProps) {
               h.level === 3 && 'pl-3',
               activeId === h.id
                 ? 'text-primary font-medium'
-                : 'text-muted-foreground hover:text-foreground',
+                : 'text-muted-foreground hover:text-foreground'
             )}
           >
             {h.text}

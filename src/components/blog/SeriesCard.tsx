@@ -52,14 +52,12 @@ export function SeriesCard({ series, currentSlug, allPosts }: SeriesCardProps) {
       <div className="mt-4">
         <div className="flex items-center justify-between text-[12px] text-muted-foreground mb-1.5">
           <span className="font-mono text-[11px]">
-            {currentSlug
-              ? seriesPosts.findIndex((p) => p.slug === currentSlug) + 1
-              : 0}{' '}
-            / {series.total} Complete
+            {currentSlug ? seriesPosts.findIndex((p) => p.slug === currentSlug) + 1 : 0} /{' '}
+            {series.total} Complete
           </span>
           <span className="font-mono text-[11px]">
             {Math.round(
-              ((seriesPosts.findIndex((p) => p.slug === currentSlug) + 1) / series.total) * 100,
+              ((seriesPosts.findIndex((p) => p.slug === currentSlug) + 1) / series.total) * 100
             )}
             %
           </span>

@@ -53,7 +53,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
       onClose();
       navigate({ to: '/blog/$slug', params: { slug } });
     },
-    [navigate, onClose],
+    [navigate, onClose]
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {

@@ -19,8 +19,7 @@ function renderInline(text: string): ReactNode[] {
   while ((match = regex.exec(text)) !== null) {
     if (match.index > last) parts.push(text.slice(last, match.index));
     const token = match[0];
-    if (token.startsWith('**'))
-      parts.push(<strong key={k++}>{token.slice(2, -2)}</strong>);
+    if (token.startsWith('**')) parts.push(<strong key={k++}>{token.slice(2, -2)}</strong>);
     else if (token.startsWith('`'))
       parts.push(
         <code
@@ -28,7 +27,7 @@ function renderInline(text: string): ReactNode[] {
           className="rounded bg-muted px-1.5 py-0.5 text-[0.88em] text-syntax-string font-mono"
         >
           {token.slice(1, -1)}
-        </code>,
+        </code>
       );
     else if (token.startsWith('[')) {
       const m = /\[([^\]]+)\]\(([^)]+)\)/.exec(token);
@@ -42,10 +41,9 @@ function renderInline(text: string): ReactNode[] {
             className="text-primary underline-offset-4 hover:underline"
           >
             {m[1]}
-          </a>,
+          </a>
         );
-    } else if (token.startsWith('*'))
-      parts.push(<em key={k++}>{token.slice(1, -1)}</em>);
+    } else if (token.startsWith('*')) parts.push(<em key={k++}>{token.slice(1, -1)}</em>);
     last = match.index + token.length;
   }
   if (last < text.length) parts.push(text.slice(last));
@@ -67,13 +65,14 @@ export function RenderBody({ body }: RenderBodyProps) {
     // Callout block
     if (block.startsWith(':::')) {
       const lines = block.split('\n');
-      const calloutType = lines[0].slice(3).trim() as 'info' | 'warning' | 'success' | 'tip' | 'quote';
+      const calloutType = lines[0].slice(3).trim() as
+        'info' | 'warning' | 'success' | 'tip' | 'quote';
       if (['info', 'warning', 'success', 'tip', 'quote'].includes(calloutType)) {
         const content = lines.slice(1).join(' ').replace(/:::$/, '').trim();
         elements.push(
           <Callout key={i} type={calloutType}>
             {renderInline(content)}
-          </Callout>,
+          </Callout>
         );
       }
     }
@@ -114,7 +113,7 @@ export function RenderBody({ body }: RenderBodyProps) {
       elements.push(
         <h1 key={i} className="text-3xl font-bold tracking-tight mt-2 mb-5">
           {text}
-        </h1>,
+        </h1>
       );
     }
     // h2
@@ -127,20 +126,16 @@ export function RenderBody({ body }: RenderBodyProps) {
           className="text-2xl font-bold tracking-tight mt-12 mb-4 scroll-mt-24"
         >
           {text}
-        </h2>,
+        </h2>
       );
     }
     // h3
     else if (block.startsWith('### ')) {
       const text = block.slice(4);
       elements.push(
-        <h3
-          key={i}
-          id={slugify(text)}
-          className="text-xl font-semibold mt-8 mb-3 scroll-mt-24"
-        >
+        <h3 key={i} id={slugify(text)} className="text-xl font-semibold mt-8 mb-3 scroll-mt-24">
           {text}
-        </h3>,
+        </h3>
       );
     }
     // h4
@@ -148,7 +143,7 @@ export function RenderBody({ body }: RenderBodyProps) {
       elements.push(
         <h4 key={i} className="text-lg font-semibold mt-6 mb-2">
           {block.slice(5)}
-        </h4>,
+        </h4>
       );
     }
     // Blockquote
@@ -163,7 +158,7 @@ export function RenderBody({ body }: RenderBodyProps) {
           className="my-6 border-l-2 border-primary/40 pl-5 italic text-muted-foreground"
         >
           {renderInline(content)}
-        </blockquote>,
+        </blockquote>
       );
     }
     // Horizontal rule
@@ -179,14 +174,11 @@ export function RenderBody({ body }: RenderBodyProps) {
               {renderInline(line.replace(/^\s*[-*]\s/, ''))}
             </li>
           ))}
-        </ul>,
+        </ul>
       );
     }
     // Ordered list
-    else if (
-      /^\s*\d+\.\s/.test(block) &&
-      block.split('\n').every((l) => /^\s*\d+\.\s/.test(l))
-    ) {
+    else if (/^\s*\d+\.\s/.test(block) && block.split('\n').every((l) => /^\s*\d+\.\s/.test(l))) {
       elements.push(
         <ol key={i} className="my-5 space-y-2 pl-6">
           {block.split('\n').map((line, j) => (
@@ -194,7 +186,7 @@ export function RenderBody({ body }: RenderBodyProps) {
               {renderInline(line.replace(/^\s*\d+\.\s/, ''))}
             </li>
           ))}
-        </ol>,
+        </ol>
       );
     }
     // Paragraph
@@ -202,7 +194,7 @@ export function RenderBody({ body }: RenderBodyProps) {
       elements.push(
         <p key={i} className="my-5 leading-[1.85] text-[15.5px] text-foreground/90">
           {renderInline(block)}
-        </p>,
+        </p>
       );
     }
 
