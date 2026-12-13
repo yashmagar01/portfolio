@@ -20,6 +20,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/yash-magar/',
   twitter: 'https://x.com/yashmag50534849',
   branch: 'main/shipping-in-public',
+  // Add a portrait/illustration path here (e.g. '/portrait.jpg') when the asset is ready.
+  portrait: '',
   bio: `I'm Yash Ajay Magar — a Diploma in Computer Engineering student at Government Polytechnic Awasari, Pune, and an independent developer building real software for clients, friends, and myself.
 
 I work across the stack: React and TypeScript on the front, Node and Supabase on the back, Flutter when a project wants to live on a phone. I care about interfaces that feel obvious, code that stays kind to future me, and shipping small things quickly instead of talking about big things for years.
