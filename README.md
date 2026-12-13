@@ -12,14 +12,19 @@ This portfolio is built as a VS Code 2025-style interface — complete with an e
 
 **Sections:**
 
-- 🏠 **README** — Home / about me
+- 🏠 **README** — IDE homepage / personal introduction
 - 🛠️ **Skills** — Languages, frameworks, and tools
 - 🎓 **Education** — Academic background
-- 🚀 **Projects** — Featured work + archive
-- 📝 **Blog** — Essays and notes *(coming soon)*
-- 🎬 **Vlogs** — Short-form video *(coming soon)*
-- ✉️ **Contact** — Message form + social links
+- 🚀 **Projects** — Featured work + archive *(also at `/projects`)*
+- 💼 **Freelancing** — Client case studies *(at `/freelancing`)*
+- 📝 **Blog** — Essays and notes *(at `/blog`)*
+- 🎬 **Vlogs** — Short-form video *(at `/vlogs`, awaiting first episodes)*
+- ✉️ **Contact** — Message form + social links *(also at `/contact`)*
 - 🔍 **Search** — Full-text search across all content
+
+The IDE remains the homepage. Every section above also has a real URL that can be
+opened, refreshed and shared: `/about`, `/projects`, `/freelancing`, `/blog`,
+`/vlogs`, `/contact`.
 
 ---
 
@@ -68,18 +73,29 @@ src/
 │   │   ├── Terminal.tsx
 │   │   ├── Workspace.tsx
 │   │   └── panes/        # Content panes per section
+│   ├── site/             # Shared contact form
 │   └── ui/               # shadcn/ui primitives
 ├── data/                 # Portfolio content as TypeScript data
 │   ├── portfolio.ts      # Profile, skills, education
 │   ├── projects.ts       # Featured + archived projects
+│   ├── freelancing.ts    # Verified client case studies
 │   ├── blog.ts           # Blog posts
 │   └── vlogs.ts          # Video logs
+├── lib/                  # Utilities, context and SEO metadata helpers
 ├── routes/               # TanStack Start file-based routes
-│   ├── __root.tsx        # Root shell + global meta
-│   └── index.tsx         # Main IDE workspace route
-├── lib/                  # Utilities and context
-└── styles.css            # Global CSS + Tailwind v4 theme
+│   ├── __root.tsx        # Root shell, global meta + 404
+│   ├── index.tsx         # IDE workspace route
+│   ├── about/            # About + skills, education, resume
+│   ├── projects/         # Project index + detail
+│   ├── freelancing.tsx
+│   ├── vlogs/            # Vlog index + detail
+│   ├── contact.tsx
+│   └── blog/             # Blog index + article routes
+├── styles.css            # Global CSS + Tailwind v4 theme
 ```
+
+Operational notes for SEO, Google Search Console and pending assets live in
+`docs/phase-1.md`.
 
 ---
 
